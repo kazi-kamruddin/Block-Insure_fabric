@@ -1,5 +1,7 @@
 "use client";
 
+import { EmptyState } from "./ui/surfaces";
+
 import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/status-badge";
 import type { Policy, PremiumCollection } from "@/lib/fabric/types";
@@ -56,7 +58,7 @@ export function PremiumOperations() {
     ["ACTIVE", "GRACE", "LAPSED"].includes(policy.status) && !premiumStanding(policy, today).canPay)
     .sort((left, right) => (left.nextPremiumDueDate ?? "").localeCompare(right.nextPremiumDueDate ?? ""));
 
-  return <article className="workCard workCardWide" id="premium-operations" aria-label="Premium operations">
+  return <article className="workCard workCardWide premiumOperationsCard" id="premium-operations" aria-label="Premium operations">
     <h2>Premium collections and policy status</h2>
     <p className="cardNote">Business date {today} (Asia/Dhaka). Collections and lapses are processed up to this date only.</p>
     {message && <p className="evidenceWarning" role="status">{message}</p>}
@@ -68,7 +70,7 @@ export function PremiumOperations() {
     </div>
 
     <h3>Open collections</h3>
-    {open.length === 0 && <p>Every scheduled collection is complete.</p>}
+    {open.length === 0 && <EmptyState>Every scheduled collection is complete.</EmptyState>}
     {open.map((collection) => <div className="queueItem" key={collection.id}>
       <div><div className="queueTitle"><strong>{collection.policyId} · {formatBdt(collection.amountMinor)} due {collection.dueDate}</strong><StatusBadge status={collection.status} /></div>
         <p>{collection.id} · attempts {collection.attemptCount}/{maxAttempts}{collection.failureCode ? ` · ${collection.failureCode.replaceAll("_", " ").toLowerCase()}` : ""}</p></div>
@@ -78,7 +80,7 @@ export function PremiumOperations() {
     </div>)}
 
     <h3>Policies past their due date</h3>
-    {overdue.length === 0 && <p>No active policy is past its premium due date.</p>}
+    {overdue.length === 0 && <EmptyState>No active policy is past its premium due date.</EmptyState>}
     {overdue.map((policy) => <div className="queueItem" key={policy.id}>
       <div><div className="queueTitle"><strong>{policy.id} · due {policy.nextPremiumDueDate}</strong><StatusBadge status={policy.status} /></div>
         <p>{policy.policyholderId} · paid through {policy.paidThroughDate || "—"} · {policy.gracePeriodDays ?? 15}-day grace period</p></div>
@@ -89,7 +91,7 @@ export function PremiumOperations() {
 
     <h3>Lapsed medical policies</h3>
     <p className="cardNote">Reinstatement starts a new installment today. The customer must pay it today; the lapse gap stays uncovered and waiting periods restart.</p>
-    {reinstatable.length === 0 && <p>No medical policy is waiting for reinstatement.</p>}
+    {reinstatable.length === 0 && <EmptyState>No medical policy is waiting for reinstatement.</EmptyState>}
     {reinstatable.map((policy) => <div className="queueItem" key={policy.id}>
       <div><div className="queueTitle"><strong>{policy.id} · paid through {policy.paidThroughDate || "—"}</strong><StatusBadge status={policy.status} /></div>
         <p>{policy.policyholderId} · {formatBdt(policy.premiumMinor)} per installment{policy.reinstatedDate ? ` · last reinstated ${policy.reinstatedDate}` : ""}</p></div>

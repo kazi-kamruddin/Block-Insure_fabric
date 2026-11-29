@@ -191,7 +191,7 @@ export function MedicalReview({ role, onEvidence, investigationEnabled = false }
     </div>;
   }
 
-  return <article className="workCard workCardWide" id="medical-review">
+  return <article className="workCard workCardWide medicalReviewCard" id="medical-review">
     <h2>Medical review and appeal</h2>
     <p className="authorityDistinction">
       A panel decision requires three approvals or two rejections from the four assigned auditors. Offline model scores never authorize payment.
@@ -204,7 +204,7 @@ export function MedicalReview({ role, onEvidence, investigationEnabled = false }
       }} /></label>
       <button type="button" className="primary button" onClick={() => work(load)} disabled={busy || !claimId.trim()} aria-busy={busy}>Load medical case</button>
     </div>
-    {view && <div className="medicalSubpanel">
+    {view && <div className="medicalSubpanel medicalCase">
       <div className="reviewSummaryRow">
         <strong>Claim version {view.claim.version} · {view.claim.status}</strong>
         <StatusBadge status={view.claim.status} />

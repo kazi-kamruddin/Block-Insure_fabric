@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { StatusBadge } from "./status-badge";
+import { BentoCard, EmptyState, MonoHash } from "./ui/surfaces";
 import { customerApi, type CodeResponse, type CustomerView } from "./customer-api";
 import type { Policy } from "@/lib/fabric/types";
 
@@ -100,7 +101,7 @@ export function CustomerPortal({ memberId, view = "both" }: { memberId: string; 
   }
 
   return <section className="workGrid customerWorkspace" aria-label="Customer account">
-    {view !== "card" && <article className="workCard" aria-labelledby="my-profile-heading">
+    {view !== "card" && <BentoCard className="workCard customerProfile" aria-labelledby="my-profile-heading">
       <h2 id="my-profile-heading">My profile</h2>
       {customer && <>
         <p className="customerEmail">Current email address <strong>{customer.email}</strong></p>
@@ -136,12 +137,12 @@ export function CustomerPortal({ memberId, view = "both" }: { memberId: string; 
       </>}
       {profileNotice && <p role="status">{profileNotice}</p>}
       {profileError && <p className="formError" role="alert">{profileError}</p>}
-    </article>}
-    {view !== "profile" && <article className="workCard" id="insurance-card" aria-labelledby="insurance-card-heading">
+    </BentoCard>}
+    {view !== "profile" && <BentoCard className="workCard insuranceCard" id="insurance-card" aria-labelledby="insurance-card-heading">
       <h2 id="insurance-card-heading">Insurance card</h2>
       <p>Give this member ID to the hospital when you register a stay.</p>
       <dl className="customerCardDetails">
-        <dt>Member ID</dt><dd><strong>{memberId}</strong></dd>
+        <dt>Member ID</dt><dd><MonoHash value={memberId} /></dd>
         <dt>Name</dt><dd>{customer?.fullName || "Pending profile"}</dd>
         {policy && <>
           <dt>Policy</dt><dd>{policy.id}</dd>
@@ -151,7 +152,7 @@ export function CustomerPortal({ memberId, view = "both" }: { memberId: string; 
           <dt>Policy ends</dt><dd>{policy.endDate}</dd>
         </>}
       </dl>
-      {policies?.length === 0 && <p>No policy has been issued to this member.</p>}
+      {policies?.length === 0 && <EmptyState>No policy has been issued to this member.</EmptyState>}
       {policyError && <p className="formError" role="alert">{policyError}</p>}
       <div className="medicalButtonGroup customerCardControls">
         {policies && policies.length > 1 && <label>Choose a policy
@@ -162,6 +163,6 @@ export function CustomerPortal({ memberId, view = "both" }: { memberId: string; 
         <button type="button" className="secondary button" onClick={() => void refreshCoverage()}>Refresh coverage</button>
         <button type="button" className="secondary button" disabled={!customer} onClick={() => window.print()}>Print insurance card</button>
       </div>
-    </article>}
+    </BentoCard>}
   </section>;
 }

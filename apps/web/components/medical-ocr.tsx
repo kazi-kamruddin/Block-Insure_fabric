@@ -61,11 +61,11 @@ export function MedicalOCR({ file, evidenceId, accessId = "" }: { file: Blob; ev
     } finally { setBusy(false); }
   }
 
-  return <section className="medicalSubpanel" style={{ marginTop: 18 }}>
+  return <section className="medicalSubpanel ocrPanel" style={{ marginTop: 18 }}>
     <h3>Read invoice fields</h3>
     <p className="ocrAdvisory">Browser-local advisory extraction only. Compare the suggestions with the source page; these fields do not change the claim.</p>
     <div className="ocrGrid">
-      <div>
+      <div className="min-w-0">
         <label>Page<input type="number" min="1" max="10" value={page} disabled={busy} onChange={event => {
           setPage(event.target.value); setResult(null); setConfirmed(null); setSource("");
         }} /></label>
@@ -75,8 +75,8 @@ export function MedicalOCR({ file, evidenceId, accessId = "" }: { file: Blob; ev
         {/* eslint-disable-next-line @next/next/no-img-element -- Render a local object URL without sending private image bytes to an optimizer. */}
         {source && <div className="ocrPreviewFrame" style={{ marginTop: 14 }}><img src={source} alt="Selected source invoice page" style={{ maxWidth: "100%", maxHeight: 480, objectFit: "contain" }} /></div>}
       </div>
-      {confirmed && result && <div>
-        <p className="cardNote">OCR confidence <strong>{Math.round(result.confidence)}%</strong></p>
+      {confirmed && result && <div className="min-w-0">
+        <p className="cardNote">OCR confidence <strong className="font-technical tabular-nums">{Math.round(result.confidence)}%</strong></p>
         {(Object.keys(labels) as (keyof ReceiptFields)[]).map(field => <label key={field}>{labels[field]}
           <input value={confirmed[field] ?? ""} maxLength={80} disabled={busy} spellCheck={false} onChange={event => setConfirmed({ ...confirmed, [field]: event.target.value })} />
         </label>)}

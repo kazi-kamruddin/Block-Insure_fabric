@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BadgeFrame } from "./ui/surfaces";
 
 export type StatusTone = "approved" | "pending" | "rejected" | "oracle" | "neutral";
 
@@ -175,9 +176,9 @@ export function StatusBadge({
   };
   const display = label ?? labels[statusSlug] ?? status.replaceAll("_", " ");
   return (
-    <span className={`status status-${resolvedTone} status-${statusSlug} ${className}`.trim()}>
+    <BadgeFrame className={`status status-${resolvedTone} status-${statusSlug} ${className}`.trim()}>
       <StatusGlyph tone={resolvedTone} />
       <span>{display}</span>
-    </span>
+    </BadgeFrame>
   );
 }

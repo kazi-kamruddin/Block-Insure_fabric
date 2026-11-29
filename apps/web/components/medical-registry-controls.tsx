@@ -129,11 +129,11 @@ export function MedicalRegistryControls({ role }: { role: "insurerAdmin" | "hosp
       </button>
     </>;
   }
-  return <article className="workCard workCardWide" id="medical-registry">
+  return <article className="workCard workCardWide medicalRegistryCard" id="medical-registry">
     <h2>Medical registry approvals</h2>
     {role === "insurerAdmin" && <>
       <button type="button" className="secondary button" disabled={busy} onClick={() => void run({ action: "activate" })}>Activate approval certificates</button>
-      <form onSubmit={event => { event.preventDefault(); void run({ action: "propose", hospitalId }); }}>
+      <form className="workflowForm registryProposalForm" onSubmit={event => { event.preventDefault(); void run({ action: "propose", hospitalId }); }}>
         <label>Hospital ID<input required value={hospitalId} onChange={event => setHospitalId(event.target.value)} /></label>
         {sourceCheck?.hospitalId === hospitalId.trim() && (sourceCheck.incompleteCount === null
           ? <p className="evidenceWarning" role="status">Source completeness could not be checked.</p>

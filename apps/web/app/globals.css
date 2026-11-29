@@ -1,3 +1,51 @@
+/* Keep the existing browser defaults while introducing Tailwind utilities. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source ".";
+@source "../components";
+
+@custom-variant dark (&:where(html.dark, html.dark *, html[data-theme="dark"], html[data-theme="dark"] *));
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-card: var(--bg-card);
+  --color-panel: var(--bg-card-subtle);
+  --color-card-hover: var(--bg-card-hover);
+  --color-nav: var(--bg-nav);
+  --color-glass: var(--bg-glass);
+  --color-input: var(--bg-input);
+  --color-foreground: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-subtle: var(--border-subtle);
+  --color-line-hover: var(--border-hover);
+  --color-focus: var(--border-focus);
+  --color-action: var(--primary);
+  --color-action-hover: var(--primary-hover);
+  --color-action-active: var(--primary-active);
+  --color-action-wash: var(--primary-light);
+  --color-on-action: var(--on-primary);
+  --color-approved: var(--status-approved-text);
+  --color-approved-wash: var(--status-approved-bg);
+  --color-approved-line: var(--status-approved-border);
+  --color-pending: var(--status-pending-text);
+  --color-pending-wash: var(--status-pending-bg);
+  --color-pending-line: var(--status-pending-border);
+  --color-rejected: var(--status-rejected-text);
+  --color-rejected-wash: var(--status-rejected-bg);
+  --color-rejected-line: var(--status-rejected-border);
+  --color-oracle: var(--status-oracle-text);
+  --color-oracle-wash: var(--status-oracle-bg);
+  --color-oracle-line: var(--status-oracle-border);
+  --color-neutral: var(--status-neutral-text);
+  --color-neutral-wash: var(--status-neutral-bg);
+  --color-neutral-line: var(--status-neutral-border);
+  --font-interface: var(--font-sans);
+  --font-technical: var(--font-mono);
+}
+
 /* ==========================================================================
    BLOCK-INSURE FABRIC DESIGN SYSTEM (LINEAR × VERCEL HYBRID)
    Universal framework-agnostic tokens and styling engine.
@@ -194,7 +242,7 @@ html.light, html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 86px;
   overflow-x: clip;
 }
 
@@ -203,14 +251,10 @@ body {
   overflow-x: clip;
   color: var(--text-primary);
   background-color: var(--bg-app);
-  background-image:
-    radial-gradient(circle at 82% 0%, rgba(45, 106, 79, 0.14), transparent 36rem),
-    radial-gradient(circle at 15% 100%, rgba(45, 106, 79, 0.08), transparent 30rem);
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .skipLink {
@@ -233,12 +277,6 @@ body {
 .skipLink:focus,
 .skipLink:focus-visible {
   transform: translateY(0);
-}
-
-html.light body, html[data-theme="light"] body {
-  background-image:
-    radial-gradient(circle at 82% 0%, rgba(141, 227, 189, 0.22), transparent 36rem),
-    radial-gradient(circle at 15% 100%, rgba(163, 184, 163, 0.18), transparent 30rem);
 }
 
 a {
@@ -280,7 +318,7 @@ button, input, select, textarea, a {
 }
 
 .shell {
-  width: min(1200px, calc(100% - 48px));
+  width: min(1344px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -293,21 +331,24 @@ button, input, select, textarea, a {
   top: 0;
   z-index: 100;
   width: 100%;
-  background-color: var(--bg-nav);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  padding-block: 10px;
+  pointer-events: none;
 }
 
 .nav {
-  min-height: 64px;
-  padding-block: 10px;
+  min-height: 56px;
+  padding: 5px 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
+  pointer-events: auto;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
 }
 
 .brand {
@@ -315,6 +356,7 @@ button, input, select, textarea, a {
   gap: 12px;
   align-items: center;
   min-width: 0;
+  min-height: 44px;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -323,6 +365,7 @@ button, input, select, textarea, a {
 
 .brandMark {
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
   width: 34px;
   height: 34px;
@@ -335,7 +378,7 @@ button, input, select, textarea, a {
   letter-spacing: 0.05em;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .brand:hover .brandMark {
@@ -354,13 +397,15 @@ button, input, select, textarea, a {
 }
 
 .navLinks > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
   padding: 6px 12px;
   border: 1px solid transparent;
   border-radius: 9999px;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .navLinks > a:hover {
@@ -425,7 +470,6 @@ button, input, select, textarea, a {
   font-variant-numeric: tabular-nums;
   background: var(--bg-card-subtle);
   color: var(--text-secondary);
-  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .networkPill:hover {
@@ -448,6 +492,8 @@ button, input, select, textarea, a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 36px;
+  min-width: 44px;
   padding: 6px 12px;
   background-color: var(--bg-card-subtle);
   color: var(--text-secondary);
@@ -457,7 +503,6 @@ button, input, select, textarea, a {
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .themeToggle:hover {
@@ -539,7 +584,7 @@ h2 {
   padding: 12px 18px;
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -579,30 +624,6 @@ h2 {
 /* ==========================================================================
    BENTO BOX CARD ARCHITECTURE & COMPONENT ANATOMY
    ========================================================================== */
-
-.bento-card {
-  position: relative;
-  background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.5rem;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bento-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
-}
-
-.bento-divider {
-  height: 1px;
-  background-color: var(--border-subtle);
-  margin: 1.25rem 0;
-}
 
 .network {
   border-top: 1px solid var(--border);
@@ -658,26 +679,13 @@ h2 {
   border-radius: 14px;
   position: relative;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .capability:hover {
   border-color: var(--border-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
-}
-
-.capability .index {
-  display: inline-block;
-  padding: 2px 8px;
-  background: var(--bg-card-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
 }
 
 .capability h3 {
@@ -712,7 +720,7 @@ h2 {
 }
 
 .button, button {
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
 }
 
@@ -735,7 +743,7 @@ details > summary {
 }
 
 [id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 12px;
 }
 
 /* ==========================================================================
@@ -743,13 +751,19 @@ details > summary {
    ========================================================================== */
 
 .workspaceShell {
+  --workspace-accent: var(--border-focus);
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 28px;
-  width: min(1360px, calc(100% - 48px));
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px;
+  width: min(1344px, calc(100% - 48px));
   margin-inline: auto;
-  padding: 28px 0 72px;
+  padding: 16px 0 64px;
 }
+
+.workspace-policyholder { --workspace-accent: var(--status-approved-text); }
+.workspace-hospitalOfficer { --workspace-accent: var(--status-oracle-text); }
+.workspace-bankOfficer { --workspace-accent: var(--deep); }
+.workspace-auditor { --workspace-accent: var(--status-pending-text); }
 
 .workspaceSidebar {
   position: sticky;
@@ -757,9 +771,11 @@ details > summary {
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-height: calc(100vh - 112px);
-  padding: 16px 12px;
+  gap: 12px;
+  min-width: 0;
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  padding: 12px;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -770,8 +786,7 @@ details > summary {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 4px 6px 14px;
-  border-bottom: 1px solid var(--border);
+  padding: 4px 4px 0;
 }
 
 .sidebarIdentity > div {
@@ -797,7 +812,7 @@ details > summary {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--deep, var(--primary)) 76%, #000);
   color: var(--on-primary);
   font-size: 13px;
@@ -805,9 +820,60 @@ details > summary {
 }
 
 .sidebarNav {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
+  padding: 2px;
+}
+
+.sidebarContext {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 6px 10px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font: 11px/1.4 var(--font-mono);
+}
+
+.sidebarContext > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.sidebarContext > span > span {
+  color: var(--status-approved-text);
+}
+
+.workspaceSidebar .sidebarContext code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.sidebarSections > summary {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sidebarSections > summary svg {
+  transition: transform 0.18s ease;
+}
+
+.sidebarSections[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 961px) {
+  @supports selector(details::details-content) {
+    .sidebarSections::details-content { content-visibility: visible; }
+    .sidebarSections > summary { display: none; }
+  }
 }
 
 .sidebarNav ul {
@@ -822,14 +888,13 @@ details > summary {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
+  min-height: 38px;
   padding: 8px 10px;
   border-radius: 9px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 550;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sidebarLink:hover {
@@ -840,7 +905,7 @@ details > summary {
 .sidebarLink[aria-current="page"] {
   background: var(--primary-light);
   color: var(--text-primary);
-  box-shadow: inset 3px 0 0 var(--deep, var(--primary));
+  box-shadow: inset 2px 0 0 var(--workspace-accent);
 }
 
 .sidebarLink:focus-visible {
@@ -905,7 +970,7 @@ details > summary {
 }
 
 .workspaceContent [id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 12px;
 }
 
 .pageHeader {
@@ -913,12 +978,14 @@ details > summary {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+  padding: 5px 0 16px;
+  border-bottom: 1px solid var(--border);
 }
 
 .pageTitle {
   margin: 0;
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -1042,29 +1109,19 @@ details > summary {
   .workspaceShell {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    width: min(100% - 32px, 1360px);
-    padding-top: 16px;
+    width: min(100% - 28px, 1344px);
+    padding-top: 10px;
   }
 
   .workspaceSidebar {
     position: static;
     max-height: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    gap: 8px;
     padding: 10px;
   }
 
-  .sidebarIdentity {
-    flex: 1 1 auto;
-    padding: 0 4px;
-    border-bottom: 0;
-  }
-
   .sidebarFooter {
-    padding-top: 0;
-    border-top: 0;
+    padding-top: 8px;
   }
 
   .sidebarFooter .button {
@@ -1072,31 +1129,29 @@ details > summary {
   }
 
   .sidebarNav {
-    order: 3;
-    flex: 1 1 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: thin;
+    margin: 0 -2px 4px;
   }
 
   .sidebarNav ul {
-    display: flex;
-    gap: 4px;
-    width: max-content;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .sidebarLink {
-    white-space: nowrap;
-  }
-
-  .sidebarLink[aria-current="page"] {
-    box-shadow: inset 0 -2px 0 var(--deep, var(--primary));
+    min-height: 44px;
+    gap: 7px;
+    overflow-wrap: anywhere;
   }
 
   .pageHeader {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+@media (max-width: 540px) {
+  .sidebarNav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebarLink { padding-inline: 8px; }
+  .pageTitle { font-size: 1.75rem; }
 }
 
 /* ==========================================================================
@@ -1116,7 +1171,6 @@ details > summary {
 .dark .workspacePage-hospital, [data-theme="dark"] .workspacePage-hospital {
   --deep: #0284c7;
   --line: #1e3a5f;
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), transparent 34rem), var(--bg-app);
 }
 
 /* Bank Workspace Theme Overrides */
@@ -1128,7 +1182,6 @@ details > summary {
 .dark .workspacePage-bank, [data-theme="dark"] .workspacePage-bank {
   --deep: #4338ca;
   --line: #1e2850;
-  background: linear-gradient(135deg, rgba(67, 56, 202, 0.12), transparent 34rem), var(--bg-app);
 }
 
 .workspacePage-hospital .brandMark,
@@ -1177,91 +1230,78 @@ details > summary {
 }
 
 .bankAccountCard {
-  position: relative;
-  min-height: 190px;
-  padding: 24px;
-  color: #ffffff;
-  background: linear-gradient(135deg, #101c38 0%, #1e3a6e 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.bankAccountCard::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-}
-
-.bankAccountCard:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: var(--shadow-lg);
+  @apply min-w-0 rounded-[14px] border border-solid border-line p-4 sm:p-6;
+  border-block-start-color: color-mix(in srgb, var(--workspace-accent) 44%, var(--border));
+  background: color-mix(in srgb, var(--bg-card) 94%, var(--workspace-accent));
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .bankAccountCard span, .bankAccountCard small {
   display: block;
-  color: #cfdaee;
+  color: var(--text-secondary);
 }
 
 .bankAccountCard span {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .bankAccountCard strong {
   display: block;
-  margin: 28px 0 10px;
+  margin: 12px 0 5px;
   font-family: var(--font-mono);
-  font-size: 17px;
-  letter-spacing: 0.1em;
-  color: #ffffff;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .bankAccountCard b {
   display: block;
-  margin-bottom: 20px;
-  font-size: 26px;
-  font-family: var(--font-mono);
+  margin-bottom: 12px;
+  font: 650 1.625rem/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  color: #ffffff;
 }
 
 .bankAccountCard small {
   font-family: var(--font-mono);
   font-size: 11px;
-  opacity: 0.85;
 }
 
-.workspace-policyholder .bankAccountCard {
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  background-image: linear-gradient(135deg, rgba(45, 106, 79, 0.18) 0%, rgba(8, 28, 21, 0.7) 100%);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+.bankDeskCard > h3,
+.premiumOperationsCard > h3 {
+  margin: 18px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.light .workspace-policyholder .bankAccountCard, [data-theme="light"] .workspace-policyholder .bankAccountCard {
-  background-image: linear-gradient(135deg, rgba(45, 106, 79, 0.08) 0%, rgba(141, 227, 189, 0.15) 100%);
+.bankDeskCard > .queueItem,
+.premiumOperationsCard > .queueItem {
+  align-items: flex-start;
+  margin-block: 8px;
 }
 
-.workspace-policyholder .bankAccountCard strong,
-.workspace-policyholder .bankAccountCard b {
-  color: var(--text-primary);
+.bankDeskCard .queueItem label {
+  margin: 10px 0 0;
 }
 
-.workspace-policyholder .bankAccountCard span, .workspace-policyholder .bankAccountCard small {
-  color: var(--text-muted);
+.bankDeskCard > .evidenceActions {
+  margin-top: 14px;
+}
+
+.settlementLookup {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+}
+
+.settlementTimelineCard .formError {
+  margin-block: 12px 0;
+}
+
+.communicationsCard .recentList small {
+  color: var(--text-secondary);
 }
 
 .signInPanel, .workspace {
@@ -1344,7 +1384,7 @@ details > summary {
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease;
 }
 
 .accountGrid button:hover {
@@ -1392,21 +1432,6 @@ details > summary {
   color: var(--text-secondary);
 }
 
-.accountCardTop b {
-  color: var(--primary);
-  font-size: 15px;
-  font-weight: 500;
-  transition: transform 0.18s ease;
-}
-
-.dark .accountCardTop b, [data-theme="dark"] .accountCardTop b {
-  color: #52b788;
-}
-
-.accountGrid button:hover .accountCardTop b {
-  transform: translate(2px, -2px);
-}
-
 .accountIdentity {
   overflow: hidden;
   color: var(--text-muted);
@@ -1437,146 +1462,8 @@ details > summary {
   gap: 10px;
 }
 
-.presentationJourney {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  padding: 0;
-  margin: 16px 0;
-  list-style: none;
-  gap: 8px;
-}
-
-.presentationJourney li {
-  position: relative;
-  min-width: 0;
-  padding: 10px;
-  color: var(--text-muted);
-  border-top: 2px solid var(--border);
-  background: var(--bg-card-subtle);
-  border-radius: 0 0 8px 8px;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.presentationJourney li span, .presentationJourney li strong {
-  display: block;
-}
-
-.presentationJourney li span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-
-.presentationJourney li strong {
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text-primary);
-}
-
-.presentationJourney li.isCurrent {
-  color: var(--text-primary);
-  border-color: var(--primary);
-  background: linear-gradient(180deg, var(--primary-light) 0%, rgba(45, 106, 79, 0.05) 100%);
-  box-shadow: 0 0 12px rgba(45, 106, 79, 0.18), var(--shadow-sm);
-  transform: translateY(-1px);
-}
-
-.dark .presentationJourney li.isCurrent, [data-theme="dark"] .presentationJourney li.isCurrent {
-  border-color: #52b788;
-  background: linear-gradient(180deg, rgba(82, 183, 136, 0.14) 0%, rgba(82, 183, 136, 0.03) 100%);
-  box-shadow: 0 0 16px rgba(82, 183, 136, 0.16);
-}
-
-.presentationJourney li.isCurrent::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--primary);
-  box-shadow: 0 0 6px var(--primary);
-}
-
-.dark .presentationJourney li.isCurrent::after, [data-theme="dark"] .presentationJourney li.isCurrent::after {
-  background-color: #52b788;
-  box-shadow: 0 0 8px #52b788;
-}
-
-.presentationJourney li.isCurrent span {
-  color: var(--primary);
-  font-weight: 700;
-}
-
-.dark .presentationJourney li.isCurrent span, [data-theme="dark"] .presentationJourney li.isCurrent span {
-  color: #52b788;
-}
-
-.presenterBrief {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  overflow: hidden;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-top: 14px;
-}
-
-.presenterBrief > div {
-  min-height: 0;
-  padding: 16px 18px;
-  background: var(--bg-card);
-  transition: background-color 0.15s ease;
-}
-
-.presenterBrief > div:hover {
-  background: var(--bg-card-subtle);
-}
-
-.presenterBrief span {
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.dark .presenterBrief span, [data-theme="dark"] .presenterBrief span {
-  color: #52b788;
-}
-
-.presenterBrief p {
-  margin: 10px 0 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.presenterBrief small {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 4px 10px;
-  background: var(--bg-card-subtle);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 .roleDashboard {
-  padding-bottom: 60px;
+  padding-bottom: 20px;
 }
 
 .dashboardIntro {
@@ -1601,26 +1488,16 @@ details > summary {
 
 .metricGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .metricCard {
-  min-height: 128px;
-  padding: 18px 20px;
-  background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.metricCard:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow);
+  @apply min-w-0 rounded-xl border border-solid border-line bg-card p-4;
+  align-content: start;
+  min-height: 104px;
 }
 
 .metricCard span, .metricCard small {
@@ -1628,19 +1505,17 @@ details > summary {
 }
 
 .metricCard span {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .metricCard strong {
   display: block;
-  margin: 16px 0 8px;
+  margin: 9px 0 5px;
   font-family: var(--font-mono);
-  font-size: 32px;
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -1656,36 +1531,35 @@ details > summary {
 
 .dashboardGrid {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: 18px;
   margin-top: 18px;
 }
 
+.dashboardGrid.dashboardGridSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .queuePanel, .recentPanel {
-  min-width: 0;
-  padding: 24px;
-  background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
+  @apply min-w-0 rounded-[14px] border border-solid border-line bg-card p-4 sm:p-6;
 }
 
 .panelHeading {
   display: flex;
-  align-items: start;
+  align-items: baseline;
   justify-content: space-between;
   gap: 20px;
 }
 
 .queuePanel h3, .recentPanel h3 {
-  margin: 8px 0 20px;
-  font-size: 22px;
+  margin: 0 0 14px;
+  font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
 
 .textButton {
+  min-height: 28px;
   padding: 4px 8px;
   color: var(--primary);
   background: transparent;
@@ -1694,7 +1568,6 @@ details > summary {
   font-weight: 600;
   cursor: pointer;
   border-radius: 4px;
-  transition: background-color 0.15s ease;
 }
 
 .dark .textButton, [data-theme="dark"] .textButton {
@@ -1707,35 +1580,38 @@ details > summary {
 
 .queueList, .recentList {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .queueItem {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 12px 14px;
   background: var(--bg-card-subtle);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
-.queueItem:hover {
+.queueItem:focus-within {
   border-color: var(--border-hover);
-  background-color: var(--bg-card-hover);
-  transform: translateY(-1px);
+}
+
+.queueItem > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .queueItem p {
   margin: 6px 0 0;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .queueItem > button {
   flex: 0 0 auto;
+  min-height: 34px;
   padding: 8px 14px;
   color: var(--on-primary);
   background: var(--primary);
@@ -1743,7 +1619,7 @@ details > summary {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .queueItem > button:hover {
@@ -1769,10 +1645,10 @@ details > summary {
   padding: 3px 9px;
   border-radius: 9999px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   font-style: normal;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.015em;
   background-color: var(--status-pending-bg);
   color: var(--status-pending-text);
   border: 1px solid var(--status-pending-border);
@@ -1867,7 +1743,6 @@ details > summary {
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 6px;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .recentList button:hover {
@@ -1890,8 +1765,9 @@ details > summary {
 }
 
 .emptyState {
-  padding: 24px;
-  color: var(--text-muted);
+  margin: 0;
+  padding: 16px;
+  color: var(--text-secondary);
   background: var(--bg-card-subtle);
   border: 1px dashed var(--border);
   border-radius: 10px;
@@ -1910,25 +1786,27 @@ details > summary {
 }
 
 .workCard {
-  min-width: 0;
-  padding: 24px;
-  background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.workCard:hover {
-  border-color: var(--border-hover);
+  @apply min-w-0 rounded-[14px] border border-solid border-line bg-card p-4 sm:p-6;
 }
 
 .workCard h2 {
-  margin: 10px 0 24px;
-  font-size: 26px;
+  margin: 0 0 16px;
+  font-size: 1.375rem;
   font-weight: 650;
   letter-spacing: -0.02em;
+}
+
+.workCard .cardHeading h2 {
+  margin: 0;
+}
+
+.workCard h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.connectionCard {
+  align-content: start;
 }
 
 .templateButtons {
@@ -1946,7 +1824,6 @@ details > summary {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .templateButtons button:hover {
@@ -1960,8 +1837,8 @@ details > summary {
   resize: vertical;
   padding: 16px;
   margin-bottom: 12px;
-  color: #74c69d;
-  background: #040805;
+  color: var(--status-approved-text);
+  background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 10px;
   font-family: var(--font-mono);
@@ -1974,7 +1851,7 @@ details > summary {
   gap: 8px;
   margin-bottom: 18px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1998,7 +1875,7 @@ details > summary {
   gap: 6px;
   margin-bottom: 16px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -2015,7 +1892,6 @@ details > summary {
   border: 1px solid var(--border);
   border-radius: 8px;
   font: 14px var(--font-sans);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .guidedForm select option,
@@ -2043,7 +1919,6 @@ details > summary {
   border-radius: 8px;
   font: 14px/1.5 var(--font-sans);
   padding: 12px 14px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .guidedForm textarea:hover {
@@ -2137,11 +2012,11 @@ label.checkboxLabel input[type="checkbox"] {
   margin: 0 0 20px;
   color: var(--text-secondary);
   line-height: 1.6;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 h2 + .cardNote {
-  margin-top: -8px;
+  margin-top: -4px;
 }
 
 .evidenceFields {
@@ -2231,7 +2106,6 @@ h2 + .cardNote {
   border: 1px solid var(--border);
   border-radius: 8px;
   font: 14px var(--font-sans);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .workCard input:not([type="checkbox"]):not([type="radio"]):hover, .workCard select:hover, .guidedForm textarea:hover {
@@ -2242,6 +2116,18 @@ h2 + .cardNote {
   background: var(--bg-card);
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+:is(.workCard, .customerAccess) :is(input, select, textarea):disabled {
+  color: var(--text-secondary);
+  background: var(--bg-card-subtle);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+
+.workCard input:is(.monoWrap, [inputmode="decimal"]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .resultHeading {
@@ -2265,8 +2151,8 @@ h2 + .cardNote {
   overflow: auto;
   padding: 20px;
   margin: 0;
-  color: #74c69d;
-  background: #040805;
+  color: var(--status-approved-text);
+  background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 10px;
   font-family: var(--font-mono);
@@ -2355,26 +2241,13 @@ code {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .organizationBoard article:hover {
   border-color: var(--border-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
-}
-
-.organizationBoard article span {
-  display: inline-block;
-  width: fit-content;
-  padding: 2px 8px;
-  background: var(--bg-card-subtle);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
 }
 
 .organizationBoard article h3 {
@@ -2420,7 +2293,7 @@ code {
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .storyGrid article:hover {
@@ -2537,18 +2410,6 @@ code {
   50% { opacity: 0.85; }
 }
 
-.presentationJourney li[aria-current="step"] {
-  border-color: var(--primary);
-}
-
-.presentationCompactBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
-}
-
 .quorumCard {
   padding: 16px 18px;
   margin-bottom: 16px;
@@ -2594,7 +2455,6 @@ code {
 .distributionFill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.25s ease;
 }
 
 .quorumFill-approved,
@@ -2639,6 +2499,202 @@ code {
 .medicalSubpanel h3 {
   margin: 0 0 8px;
   font-size: 16px;
+}
+
+.workspace-auditor .quorumCard {
+  border-block-start-color: color-mix(in srgb, var(--workspace-accent) 42%, var(--border));
+}
+
+.auditPeriodCard > summary {
+  width: 100%;
+  justify-content: space-between;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.auditPeriodCard[open] > summary {
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.oracleExplanationPanel > h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.oracleExplanationPanel > ul,
+.reasonReceiptsPanel > ul {
+  overflow-wrap: anywhere;
+}
+
+.reasonReceiptsPanel > ul {
+  margin-bottom: 0;
+}
+
+.reasonReceiptsPanel > .cardNote {
+  margin-top: 12px;
+}
+
+.receiptTableViewport {
+  max-width: 100%;
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.receiptTable {
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.receiptTable th,
+.receiptTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.receiptTable th {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-card-subtle);
+}
+
+.receiptTable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.receiptTable small,
+.receiptTable td strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.receiptTable .evidenceWarning {
+  padding: 3px 5px;
+}
+
+.medicalCase {
+  margin-top: 20px;
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.medicalReviewCard > .auditExport {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+}
+
+.medicalRegistryCard > .button,
+.medicalIntakeCard > .medicalButtonGroup {
+  margin-block: 10px 14px;
+}
+
+.reimbursementPanel,
+.oracleDecisionPanel {
+  border-block-start-color: var(--status-oracle-border);
+}
+
+.reimbursementPanel > p > strong,
+.timelineNextAction > strong {
+  color: var(--text-primary);
+}
+
+.revisionProofPanel {
+  overflow-wrap: anywhere;
+}
+
+.timelineNextAction {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.planFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.planFacts > div {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  overflow-wrap: anywhere;
+}
+
+.planFacts dt {
+  margin-bottom: 3px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.planFacts dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.workflowForm {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.workflowForm label {
+  min-width: 0;
+  margin: 0;
+}
+
+.workflowForm .medicalButtonGroup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  margin: 0;
+}
+
+.workflowForm > .button {
+  justify-self: start;
+}
+
+.workflowForm textarea {
+  min-height: 100px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.oracleGovernanceCard > h3 {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.oracleGovernanceCard > p {
+  color: var(--text-secondary);
+}
+
+.receiptConfirmationPanel .workflowForm,
+.oracleGovernanceCard .workflowForm {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
 }
 
 .medicalButtonGroup {
@@ -2691,6 +2747,15 @@ code {
   width: 100%;
   height: auto;
   border-radius: 6px;
+}
+
+.ocrPreviewFrame img {
+  display: block;
+  margin-inline: auto;
+}
+
+.ocrPanel .ocrGrid {
+  margin-top: 16px;
 }
 
 .ocrAdvisory {
@@ -2871,9 +2936,6 @@ code {
   .guidedForm { grid-template-columns: 1fr; }
   .guidedForm .wideField, .guidedSubmit, .formError { grid-column: auto; }
   .auditExport { grid-template-columns: 1fr; align-items: start; }
-  .presentationJourney { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .presenterBrief { grid-template-columns: 1fr; }
-  .presenterBrief > div { min-height: 0; }
   .organizationBoard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .storyGrid { grid-template-columns: 1fr; }
   .ocrGrid { grid-template-columns: 1fr; }
@@ -2909,17 +2971,20 @@ code {
   .shell { width: min(100% - 28px, 1200px); }
   h1 { font-size: clamp(30px, 8.5vw, 42px); }
   h2 { font-size: clamp(24px, 6.5vw, 32px); }
-  .nav { gap: 8px; }
+  html { scroll-padding-top: 142px; }
+  .floatingNavWrapper { padding-block: 6px; }
+  .nav { gap: 4px; padding: 4px 8px; }
+  .navWorkspace { flex-wrap: nowrap; }
   .navLinks > .networkPill { display: none; }
-  .navLinks { gap: 6px; justify-content: flex-start; width: 100%; }
-  .navLinks > a { font-size: 12px; padding: 6px 10px; }
+  .navLinks { gap: 4px; justify-content: flex-start; width: 100%; }
+  .navWorkspace .navLinks { width: auto; flex: none; }
+  .navLinks > a { font-size: 12px; padding: 6px 7px; }
   .capabilityGrid { grid-template-columns: 1fr; }
   .featuredCatalog { grid-template-columns: 1fr; }
   .accountGrid { grid-template-columns: 1fr; }
   .metricGrid { grid-template-columns: 1fr; }
   .workspaceHeader { align-items: start; flex-direction: column; }
   .workspaceHeaderActions { justify-content: flex-start; }
-  .presentationJourney { grid-template-columns: 1fr 1fr; }
   .organizationBoard { grid-template-columns: 1fr; }
   .capability { min-height: 160px; }
   .capability h3 { margin-top: 24px; }
@@ -2938,7 +3003,6 @@ code {
   }
   .primary,
   .secondary,
-  .bento-card,
   .capability,
   .metricCard,
   .queueItem,
@@ -2947,7 +3011,6 @@ code {
   .accountGrid button,
   .organizationBoard article,
   .storyGrid article,
-  .presentationJourney li,
   .recentList button,
   .skipLink,
   .brandMark,
@@ -2955,13 +3018,325 @@ code {
   .distributionFill {
     transition: none;
   }
+  .sidebarSections > summary svg {
+    transition: none;
+  }
 }
+.premiumCenter > h3,
+.premiumManualCard .otpSection > h3 {
+  margin: 1.25rem 0 0.625rem;
+}
+
+.premiumLinkForm {
+  align-items: start;
+  margin-block: 0.875rem 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+}
+
+.premiumLinkForm > .evidenceActions {
+  align-self: end;
+  margin-bottom: 18px;
+}
+
+.premiumPolicy {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.premiumPolicy > label {
+  margin-top: 12px;
+}
+
+.premiumManualCard .paymentSummary {
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+}
+
+.premiumManualCard .paymentDetails > summary {
+  padding-inline: 10px;
+  border-radius: 8px;
+  background: var(--bg-card-subtle);
+}
+
+.evidenceUploadCard .encryptionStatus {
+  min-height: 0;
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.evidenceUploadCard,
+.evidenceRetrieveCard {
+  border-block-start-color: color-mix(in srgb, var(--workspace-accent) 38%, var(--border));
+}
+
+.customerProfile .customerEmail,
+.insuranceCard .customerCardDetails {
+  padding: 0.875rem;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
 .customerAccess {
-  max-width: 44rem;
+  width: min(38rem, calc(100% - 28px));
+  max-width: none;
+  margin-block: clamp(24px, 6vw, 72px) 56px;
+  padding: clamp(18px, 4vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.customerAccess .workspaceTitle {
+  margin: 0 0 22px;
+  font-size: clamp(1.75rem, 4vw, 2.625rem);
+}
+
+.customerAccess .guidedForm > .button {
+  justify-self: start;
 }
 
 .customerAccessOptions {
   margin-block: 1.5rem;
+}
+
+.landingHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 84px);
+  min-height: 0;
+  padding: clamp(48px, 8.5vw, 112px) 0;
+}
+
+.landingHeroCopy {
+  min-width: 0;
+}
+
+.landingHero h1 {
+  margin: 14px 0 20px;
+  font-size: clamp(2.25rem, 5.5vw, 4.875rem);
+  line-height: 1.04;
+  overflow-wrap: break-word;
+}
+
+.landingHero .lede {
+  max-width: 58ch;
+}
+
+.ledgerProofGraphic {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+  justify-self: center;
+}
+
+.ledgerProofRule {
+  stroke: var(--border-subtle);
+  stroke-dasharray: 3 6;
+}
+
+.ledgerProofTrace {
+  stroke: var(--border-hover);
+  stroke-width: 1.5;
+}
+
+.ledgerProofNodes {
+  fill: var(--bg-card);
+  stroke: var(--border-hover);
+  stroke-width: 1.25;
+}
+
+.ledgerProofCore {
+  fill: var(--bg-card-subtle);
+  stroke: var(--border-focus);
+  stroke-width: 1.5;
+}
+
+.ledgerProofMarks {
+  stroke: var(--status-approved-text);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.ledgerProofMark { fill: var(--status-approved-text); }
+
+.network, .showcaseSection {
+  padding-block: clamp(36px, 6vw, 72px);
+}
+
+.sectionHeading {
+  gap: clamp(16px, 4vw, 56px);
+  margin-bottom: 28px;
+}
+
+.homeRoleGrid {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--border);
+}
+
+.homeRoleCard {
+  min-height: 0;
+  padding: clamp(16px, 2.2vw, 26px);
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-card);
+  box-shadow: none;
+}
+
+.homeRoleCard:hover,
+.catalogUnavailable:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.homeRoleCard h3,
+.catalogUnavailable h3 {
+  margin: 0 0 8px;
+}
+
+.catalogCard {
+  min-height: 0;
+  background: var(--bg-card);
+}
+
+.catalogCard h3 {
+  margin: 14px 0 8px;
+}
+
+.catalogUnavailable {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding: 18px 22px;
+  background: var(--bg-card);
+  box-shadow: none;
+}
+
+.catalogUnavailable p { margin-bottom: 0; }
+
+.accountGroups { gap: 24px; margin-top: 28px; }
+
+.customerAccessOptions > h2,
+#staff-sign-in {
+  font-size: clamp(1.375rem, 3vw, 2rem);
+}
+
+.accountGrid button {
+  min-height: 110px;
+  background: var(--bg-card);
+}
+
+.accountGrid strong { margin: 12px 0 4px; }
+
+.accountCardTop svg {
+  flex: none;
+  color: var(--border-focus);
+  transition: transform 0.18s ease;
+}
+
+.accountGrid button:hover .accountCardTop svg { transform: translate(2px, -2px); }
+
+.showcaseHero {
+  padding: clamp(40px, 7vw, 92px) 0;
+}
+
+.showcaseHero h1 {
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  overflow-wrap: break-word;
+}
+
+.organizationBoard {
+  margin-top: 26px;
+  gap: 10px;
+}
+
+.organizationBoard article {
+  min-height: 0;
+  padding: 16px;
+  background: var(--bg-card);
+}
+
+.organizationBoard article h3 {
+  margin: 0 0 8px;
+  font: 650 0.875rem/1.45 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.organizationBoard article small {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  padding: 10px 0 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.boundaryTable caption {
+  padding: 14px 16px;
+  color: var(--text-primary);
+  text-align: left;
+  font-weight: 650;
+}
+
+.storyGrid {
+  margin-top: 26px;
+}
+
+.storyGrid article {
+  min-height: 0;
+  background: var(--bg-card);
+}
+
+.storyGrid article > small {
+  max-width: calc(100% - 48px);
+  white-space: normal;
+}
+
+.researchBand {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.notFoundHero {
+  min-height: 0;
+  padding-block: clamp(44px, 9vw, 108px);
+}
+
+.notFoundHero h1 {
+  font-size: clamp(2rem, 6.5vw, 4.5rem);
+}
+
+.footer a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .landingHero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ledgerProofGraphic {
+    width: min(100%, 400px);
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accountCardTop svg { transition: none; }
 }
 
 .customerWorkspace,

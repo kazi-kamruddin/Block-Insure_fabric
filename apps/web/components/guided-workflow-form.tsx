@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button, Field, Input, Select, Textarea } from "./ui/controls";
+import { BentoCard } from "./ui/surfaces";
 import type { FabricRole } from "@/lib/fabric/config";
 import { formatBdt } from "@/lib/money";
 import type { PublishedMedicalOffer } from "@/lib/fabric/medical";
@@ -233,7 +235,7 @@ function GuidedWorkflowFormBody({
   }
 
   return (
-    <article className="workCard guidedCard workCardWide" id="guided-workflow" aria-label={heading}>
+    <BentoCard className="workCard guidedCard workCardWide" id="guided-workflow" aria-label={heading}>
       <h2>{heading}</h2>
       {role === "hospitalOfficer" && !medical && <details><summary>Credential maintenance</summary>
         <p className="cardNote">Credentials are issued automatically when an invoice is finalized. Voiding that invoice revokes its automatic credential.</p>
@@ -284,19 +286,18 @@ function GuidedWorkflowFormBody({
         {definition.fields.filter(field => operation !== "acquireMedicalPolicy" || !["packageId", "acceptedTermsHash"].includes(field.name)).map((field) => {
           const helpId = field.help ? `field-help-${operation}-${field.name}` : undefined;
           return (
-            <label className={field.kind === "textarea" ? "wideField" : undefined} key={field.name}>
-              {field.label}
+            <Field label={field.label} className={field.kind === "textarea" ? "wideField" : undefined} key={field.name}>
               {field.kind === "select" ? (
-                <select
+                <Select
                   name={field.name}
                   value={values[field.name] ?? ""}
                   aria-describedby={helpId}
                   onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
                 >
                   {field.options?.map((option) => <option key={option}>{option}</option>)}
-                </select>
+                </Select>
               ) : field.kind === "textarea" ? (
-                <textarea
+                <Textarea
                   name={field.name}
                   value={values[field.name] ?? ""}
                   placeholder={field.placeholder}
@@ -306,7 +307,7 @@ function GuidedWorkflowFormBody({
                   onChange={(event) => setValues((current) => ({ ...current, [field.name]: event.target.value }))}
                 />
               ) : (
-                <input
+                <Input
                   name={field.name}
                   value={values[field.name] ?? ""}
                   type={field.kind === "date" ? "date" : "text"}
@@ -319,7 +320,7 @@ function GuidedWorkflowFormBody({
                 />
               )}
               {field.help && <small id={helpId}>{field.help}</small>}
-            </label>
+            </Field>
           );
         })}
         {operation === "authorizeSettlement" && <div className="wideField medicalButtonGroup">
@@ -327,10 +328,10 @@ function GuidedWorkflowFormBody({
           {payoutNote && <p className="cardNote" role="status">{payoutNote}</p>}
         </div>}
         {formError && <p ref={errorRef} tabIndex={-1} className="formError" role="alert">{formError}</p>}
-        <button className="primary button guidedSubmit" disabled={busy} aria-busy={busy} type="submit">
+        <Button tone="primary" className="primary button guidedSubmit" disabled={busy} aria-busy={busy} type="submit">
           {busy ? "Submitting…" : portalCopy.submit}
-        </button>
+        </Button>
       </form>
-    </article>
+    </BentoCard>
   );
 }

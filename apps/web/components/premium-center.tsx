@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BentoCard, EmptyState } from "./ui/surfaces";
 import { StatusBadge } from "@/components/status-badge";
 import type { BankAccountLinkRequest, BankAccountReference, BankMandate, PremiumCollection } from "@/lib/fabric/types";
 import { formatBdt, maskAccountNumber } from "@/lib/banking/premium-schedule";
@@ -77,13 +78,13 @@ export function PremiumCenter({ onPreparePayment }: { onPreparePayment: (payment
   const limit = showAll ? Number.POSITIVE_INFINITY : 4;
   const hidden = Math.max(0, (view?.accounts.length ?? 0) - 4) + Math.max(0, (view?.policies.length ?? 0) - 4);
 
-  return <article className="workCard workCardWide" id="premium-center" aria-label="My bank and premiums">
+  return <BentoCard className="workCard workCardWide premiumCenter" id="premium-center" aria-label="My bank and premiums">
     <h2>My bank and premiums</h2>
     <p className="cardNote">Pay each premium from a linked account with a one-time code, or let the Bank collect it automatically.</p>
     {message && <p className="evidenceWarning" role="status">{message}</p>}
 
     <h3>Linked bank accounts</h3>
-    {view && view.accounts.length === 0 && <p>No linked account yet. Ask your Bank to link one below.</p>}
+    {view && view.accounts.length === 0 && <EmptyState>No linked account yet. Ask your Bank to link one below.</EmptyState>}
     {view?.accounts.slice(0, limit).map((account) => <div className="queueItem" key={account.id}>
       <div><div className="queueTitle"><strong>{account.accountLabel} · {account.maskedAccount}</strong><StatusBadge status={account.status} /></div>
         <p>{account.bankId} · balance {formatBdt(account.balanceMinor)} · {account.id}</p></div>
@@ -93,7 +94,7 @@ export function PremiumCenter({ onPreparePayment }: { onPreparePayment: (payment
       {item.status === "PENDING" && <button type="button" className="secondary button" disabled={busy}
         onClick={() => void act("Link request cancelled.", () => postWorkflow({ operation: "cancelBankAccountLink", id: item.id }))}>Cancel request</button>}
     </div>)}
-    <form className="evidenceFields" onSubmit={(event) => {
+    <form className="evidenceFields premiumLinkForm" onSubmit={(event) => {
       event.preventDefault();
       void act("Link request sent to the Bank. It appears here once the Bank approves it.", async () => postWorkflow({
         operation: "requestBankAccountLink", id: shortId("bank-link"), bankId: link.bankId,
@@ -109,14 +110,14 @@ export function PremiumCenter({ onPreparePayment }: { onPreparePayment: (payment
     </form>
 
     <h3>My policies</h3>
-    {view && view.policies.length === 0 && <p>No policy yet. Buy a published package in the guided workflow.</p>}
+    {view && view.policies.length === 0 && <EmptyState>No policy yet. Buy a published package in the guided workflow.</EmptyState>}
     {view?.policies.slice(0, limit).map((policy) => {
       const accounts = accountsFor(policy);
       const sourceAccountId = selectedAccount(policy);
       const mandates = view.mandates.filter((mandate) => mandate.policyId === policy.id);
       const live = mandates.find((mandate) => ["PENDING", "ACTIVE"].includes(mandate.status));
       const collections = view.collections.filter((collection) => collection.policyId === policy.id).slice(-4);
-      return <div className="queueItem" key={policy.id} style={{ display: "block" }}>
+      return <div className="queueItem premiumPolicy" key={policy.id}>
         <div className="queueTitle"><strong>{policy.id} · {formatBdt(policy.premiumMinor)} per installment</strong><StatusBadge status={policy.status} label={policy.status.replaceAll("_", " ")} /></div>
         <p>Term {policy.startDate} to {policy.endDate} · cover from {policy.coverStartDate || "the first premium payment"}{policy.reinstatedDate ? ` · reinstated ${policy.reinstatedDate}` : ""} · paid through {policy.paidThroughDate || "not yet paid"} · next due {policy.nextPremiumDueDate || policy.startDate}</p>
         {policy.standing.note && <p className={policy.standing.canPay ? "cardNote" : "evidenceWarning"}>{policy.standing.note}</p>}
@@ -156,5 +157,5 @@ export function PremiumCenter({ onPreparePayment }: { onPreparePayment: (payment
       <button type="button" className="secondary button" disabled={busy} onClick={() => void act("Refreshed from the ledger.", async () => undefined)}>Refresh</button>
       {(hidden > 0 || showAll) && <button type="button" className="secondary button" onClick={() => setShowAll(!showAll)}>{showAll ? "Show newest only" : `Show ${hidden} older records`}</button>}
     </div>
-  </article>;
+  </BentoCard>;
 }

@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader activeRoute="/not-found" />
-      <main id="main-content" tabIndex={-1} className="shell hero">
+      <main id="main-content" tabIndex={-1} className="shell hero notFoundHero">
         <div className="eyebrow">404 · Page not found</div>
         <h1>This Block-Insure page does not exist.</h1>
         <p className="lede">Return to the home page or sign in to your workspace.</p>

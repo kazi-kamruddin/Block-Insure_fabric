@@ -40,7 +40,7 @@ export function OracleGovernance({ role, fallback }: { role: GovernanceRole; fal
     } catch { setMessage("Could not reach source governance."); }
     finally { setBusy(false); }
   }
-  return <section className="workCard workCardWide">
+  return <section className="workCard workCardWide oracleGovernanceCard">
     <h2>{role === "hospitalOfficer" ? "Anchor your own signed feed" : "Oracle source and release governance"}</h2>
     <h3>Issuer keys</h3>
     {data.issuers.length ? <ul>{data.issuers.map(issuer => <li key={`${issuer.issuerId}:${issuer.keyVersion}`}>

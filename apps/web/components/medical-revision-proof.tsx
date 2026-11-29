@@ -16,7 +16,7 @@ export function MedicalRevisionProof({ proof }: { proof: RevisionProof | null | 
     return () => { current = false; };
   }, [proof]);
 
-  return <div className="medicalSubpanel">
+  return <div className="medicalSubpanel revisionProofPanel">
     <p role="status">{!proof ? "Revision hash check unavailable for this evidence." :
       checked?.proof !== proof ? "Checking public revision hash." :
         checked.matches ? "Episode facts match the public revision hash." : "Episode facts do not match the public revision hash."}</p>

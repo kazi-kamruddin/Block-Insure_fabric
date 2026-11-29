@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { EmptyState } from "./ui/surfaces";
 import { StatusBadge } from "@/components/status-badge";
 import type { BankAccountLinkRequest, BankMandate, PremiumCollection } from "@/lib/fabric/types";
 import { formatBdt } from "@/lib/banking/premium-schedule";
@@ -50,13 +51,13 @@ export function BankDesk({ show = "all" }: { show?: "all" | "links" | "collectio
   const decision = (kind: string, id: string, outcome: string) => textHash(`${kind}:${id}:${outcome}:${new Date().toISOString()}`);
 
   const title = show === "links" ? "Account link requests" : show === "collections" ? "Waiting for the Bank" : "Bank work queue";
-  return <article className="workCard workCardWide" id="bank-desk" aria-label={title}>
+  return <article className="workCard workCardWide bankDeskCard" id="bank-desk" aria-label={title}>
     <h2>{title}</h2>
     {message && <p className="evidenceWarning" role="status">{message}</p>}
 
     {show !== "collections" && <>
     {show === "all" && <h3>Account link requests</h3>}
-    {view?.links.length === 0 && <p>No pending link requests.</p>}
+    {view?.links.length === 0 && <EmptyState>No pending link requests.</EmptyState>}
     {view?.links.map((link) => <div className="queueItem" key={link.id}>
       <div><div className="queueTitle"><strong>{link.ownerId} · {link.accountLabel} · {link.maskedAccount}</strong><StatusBadge status={link.status} /></div>
         <p>{link.bankId} · {link.id}</p>
@@ -81,7 +82,7 @@ export function BankDesk({ show = "all" }: { show?: "all" | "links" | "collectio
 
     {show !== "links" && <>
     <h3>EFT mandates to review</h3>
-    {view?.mandates.length === 0 && <p>No pending mandates.</p>}
+    {view?.mandates.length === 0 && <EmptyState>No pending mandates.</EmptyState>}
     {view?.mandates.map((mandate) => <div className="queueItem" key={mandate.id}>
       <div><div className="queueTitle"><strong>{mandate.ownerId} · {formatBdt(mandate.amountMinor)} every {mandate.intervalDays} days</strong><StatusBadge status={mandate.status} /></div>
         <p>From {mandate.account ? `${mandate.account.accountLabel} ${mandate.account.maskedAccount} (${formatBdt(mandate.account.balanceMinor)})` : mandate.accountReferenceId} · first debit {mandate.nextDebitDate} · until {mandate.expiryDate}</p></div>
@@ -94,7 +95,7 @@ export function BankDesk({ show = "all" }: { show?: "all" | "links" | "collectio
     </div>)}
 
     <h3>Premium collections</h3>
-    {view?.collections.length === 0 && <p>No collection is due. The Insurer schedules collections on their due date.</p>}
+    {view?.collections.length === 0 && <EmptyState>No collection is due. The Insurer schedules collections on their due date.</EmptyState>}
     {view?.collections.map((collection) => <div className="queueItem" key={collection.id}>
       <div><div className="queueTitle"><strong>{formatBdt(collection.amountMinor)} due {collection.dueDate}</strong><StatusBadge status={collection.status} /></div>
         <p>{collection.account ? `${collection.account.ownerId} · ${collection.account.accountLabel} ${collection.account.maskedAccount} · balance ${formatBdt(collection.account.balanceMinor)}` : collection.mandateId} · attempts {collection.attemptCount}{collection.failureCode ? ` · ${collection.failureCode.replaceAll("_", " ").toLowerCase()}` : ""}</p>

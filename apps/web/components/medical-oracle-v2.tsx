@@ -32,7 +32,7 @@ export function MedicalOracleV2({ view, isClaimant, busy, onAction }: {
   const waitingForReceipt = (!request || request.claimVersion !== view.claim.version) && isClaimant && view.documents.length > 0 && view.facts?.service === "DIAGNOSTIC" &&
     ["SUBMITTED", "APPEAL_SUBMITTED"].includes(view.claim.status);
   return <>
-    {request && <section className="medicalSubpanel" aria-label="Oracle v2 evidence decision">
+    {request && <section className="medicalSubpanel oracleDecisionPanel" aria-label="Oracle v2 evidence decision">
       <h3>Oracle evidence decision</h3>
       <p>{request.decision ? decisionLabels[request.decision] : request.finalizationCode || "Awaiting Oracle results"}</p>
       {factVector && <dl className="planFacts">
@@ -46,7 +46,7 @@ export function MedicalOracleV2({ view, isClaimant, busy, onAction }: {
       {request.status === "PENDING" && (view.readAt ?? 0) > Date.parse(request.revealDeadline) &&
         <button type="button" className="secondary button" disabled={busy} onClick={() => onAction({ action: "oracleTimeout", requestId: request.id })}>Close timed-out Oracle request</button>}
     </section>}
-    {waitingForReceipt && <section className="medicalSubpanel">
+    {waitingForReceipt && <section className="medicalSubpanel receiptConfirmationPanel">
       <h3>Confirm receipt details</h3>
       <form onSubmit={submit} className="workflowForm">
         <label>Receipt evidence<select name="evidenceId" required>

@@ -1,6 +1,6 @@
 # Verify a medical claim dossier
 
-Run the verifier with an Insurer dossier export. It checks settled, authorized, approved and rejected medical claims and reports missing sections. Historical dossiers can still verify the fields available in their schema.
+Run the verifier with an Insurer dossier export. It checks supported settled, authorized, approved, rejected and referred medical claims and reports missing sections. Historical dossiers can still verify the fields available in their schema.
 
 ```powershell
 python -B tools/verify-dossier/verify_dossier.py <export.json>
@@ -26,3 +26,21 @@ The verifier checks the v1 result digests, previously revealed commitment digest
 The anchor is a readback file supplied by the operator. Obtain it independently from a trusted peer and protect it alongside the original export. Verification establishes consistency with that peer's report and the included hashes. Fabric endorsement verification and the accuracy of the original clinical evidence lie outside this check.
 
 Run the offline tests with `python -B -m pytest tools/verify-dossier -q`.
+
+## Verification evidence used in the report
+
+On 26 November 2026, the live journey supplied three exports and
+operator-obtained readbacks from a separate Insurer peer. The mixed-panel
+appeal and replacement-panel payout matched the readback at height 352.
+The first replacement-panel comparison exposed a verifier assumption
+about ordinary timing. The verifier was corrected and checked against
+the original export. The E3 referral matched at height 400, including
+the nonce-bound episode and two exact Oracle reveals. These cases ran
+before the final sealing fix. The offline verifier suite recorded
+30 passing test cases and 11 subtests on code unchanged at the freeze.
+
+The earlier four-test result used synthetic dossiers and a caller-supplied
+expected digest. It is preserved as a separate 20 November result.
+[Live verification](../../docs/results/r2-journeys-2026-11-26.md) ·
+[Freeze summary](../../docs/results/RUN-SUMMARY.md) ·
+[20 November verifier result](../../docs/results/dossier-verifier-2026-11-20.md).
