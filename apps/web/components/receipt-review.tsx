@@ -1,5 +1,7 @@
 "use client";
 
+import { Table } from "./ui/surfaces";
+
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { previewMedicalInvoice } from "@/lib/evidence/browser-ocr";
@@ -30,7 +32,8 @@ export function ReceiptReviewTable({ suggestions, confirmed, confidence, facts }
 }) {
   const episode = facts ? { serviceDate: facts.serviceDate, totalBdt: String(facts.billedMinor / 100),
     hospital: facts.hospital, invoiceNumber: facts.invoiceNumber } : null;
-  return <table>
+  return <div className="receiptTableViewport" role="region" aria-label="Receipt comparison" tabIndex={0}>
+    <Table className="receiptTable">
     <thead><tr><th scope="col">Field</th><th scope="col">OCR extraction</th><th scope="col">Claimant confirmation</th>
       <th scope="col">Confidence</th><th scope="col">Episode comparison</th></tr></thead>
     <tbody>{keys.map(key => {
@@ -46,7 +49,8 @@ export function ReceiptReviewTable({ suggestions, confirmed, confidence, facts }
         <td>{expected ? <>{expected}{differs && <strong className="evidenceWarning"> · Differs from episode</strong>}</> : "No episode field"}</td>
       </tr>;
     })}</tbody>
-  </table>;
+    </Table>
+  </div>;
 }
 
 export function ReceiptReview({ file, evidenceId, facts }: { file: Blob; evidenceId: string; facts?: ReceiptEpisodeFacts }) {
@@ -73,7 +77,7 @@ export function ReceiptReview({ file, evidenceId, facts }: { file: Blob; evidenc
     }
   }
 
-  return <section className="medicalSubpanel" aria-label="Claimant OCR receipt">
+  return <section className="medicalSubpanel receiptReviewPanel" aria-label="Claimant OCR receipt">
     <h3>Claimant OCR receipt</h3>
     <label>Open the claimant’s private OCR receipt<input type="file" accept="application/json,.json" disabled={busy}
       onChange={event => { const input = event.target.files?.[0]; if (input) void load(input); }} /></label>
@@ -82,7 +86,7 @@ export function ReceiptReview({ file, evidenceId, facts }: { file: Blob; evidenc
       <p>Claimant-supplied OCR fields. The source file hash matches this evidence.</p>
       {/* eslint-disable-next-line @next/next/no-img-element -- Keep the private evidence page in the browser. */}
       <div className="ocrPreviewFrame"><img src={review.url} alt="Original receipt page" style={{ maxWidth: "100%", maxHeight: 480 }} /></div>
-      <div style={{ overflowX: "auto" }}><ReceiptReviewTable {...review.receipt} confidence={review.receipt.fieldConfidence} facts={facts} /></div>
+      <ReceiptReviewTable {...review.receipt} confidence={review.receipt.fieldConfidence} facts={facts} />
     </>}
   </section>;
 }

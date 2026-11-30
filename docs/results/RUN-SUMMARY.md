@@ -1,8 +1,16 @@
 # Fabric 1.9.0 run summary
 
-## Current state — 26 November 2026 freeze (Asia/Dhaka)
+## Current live verification — 29 November 2026 (Asia/Dhaka)
 
-This section is the current summary. Everything below the next heading is the dated 20 November maintenance record, kept unchanged as history.
+The retained `insurance-dev-lite-190` deployment ran chaincode 1.9.0 at lifecycle sequence 4, DEMO revision 1, with web baseline `08ad400` and Tailwind CSS 4.3.5. The read-only pass held at height 406. The synthetic business pass advanced to 701, and the separate cold-start payout committed at block 716 with all five peers agreeing at height 717. Valid-write scans found no changes to protected public claim or policy keys. E3 was ACTIVE and the stack was stopped at closeout.
+
+The sequence-4 run exercised automatic payout, sealed review, two-worker timeout escalation, resolution of a defaulted audit hold and OTP recovery after an EFT bounce. A corrected appeal's version-2 Oracle request timed out with zero commitments, then the claim settled under a version-3 sealed-panel certificate. The cause of the timeout remains open. The earlier journey latency measurements remain scoped to their pre-fix build.
+
+The web build, lint and typecheck passed, with 238 Vitest tests in 69 files, 11 offline E2E tests, 166 offline UI review cases (996 screenshots) and 38 live role-smoke captures. The live matrix and offline review have separate coverage. See the [live results](ui-live-verification-2026-11-29.md) and [findings](FINDINGS.md) for open items.
+
+## Sequence-4 deployment checkpoint — 26 November 2026 (Asia/Dhaka)
+
+This checkpoint records the sequence-4 deployment verification at height 406. The current live verification appears above.
 
 **Deployment.** The thesis demonstration runs on `insurance-dev-lite-190`, a LevelDB channel with five business organisations (Insurer, Hospital, Auditor, Bank, Oracle), one Raft orderer and a single shared chaincode-as-a-service (ccaas) process. Chaincode 1.9.0 is committed at lifecycle **sequence 4** with package `insurance-contract_1.9.0-r2:7240d4c0…82b1`. All five peers read back the same definition, package and approval. The ledger height after the upgrade is 406. The ledger carries every claim, policy and payout recorded since the 24 November seed: sequence 4 changed code, not state.
 

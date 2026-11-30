@@ -4,7 +4,7 @@
 
 Use this section for the meeting. The older order further down reflects the 24 November baseline: an INPATIENT claim approved automatically through the v1 registry path. On the current ledger, Oracle v2 handles DIAGNOSTIC claims with signed sources, so that order no longer applies as written.
 
-**Before the meeting.** Close heavy programs, especially browsers with many tabs, and keep at least 2 GB free on drive C. Docker Desktop must be running. From the Fabric checkout:
+**Before the meeting.** Close heavy programs, especially browsers with many tabs. Aim for at least 2,700 MiB of available Windows RAM before starting and keep at least 2 GiB free on C:. Docker Desktop must be running. See the [memory plan](runbooks/defence-memory-plan.md). From the Fabric checkout:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\r2-demo.ps1 Start
@@ -32,6 +32,8 @@ Wait for `Status : HEALTHY`, `ExpectedSequence : 4`, `TimingProfile : DEMO`, thr
 | 10 | Integrity | Export a claim dossier and verify it against a separate peer readback | Evidence integrity and agreement, not clinical truth |
 
 The detailed clicks, eligible customers and timings for each segment are in the [scenario cookbook](scenario-cookbook.md); the evidence to point at is in the [defence walkthrough](defence-walkthrough.md).
+
+**Read-only examples.** The 29 November synthetic customer examples are `BI-5JTKYWY3` for automatic payout, `BI-SAXC5VCA` for the corrected appeal settled by the panel, `BI-M5ZCHDGC` for retirement of an unpaid approval, `BI-YQMRN95E` for timeout escalation to four auditors, and `BI-2Y91NBA2` for cold-start payout. See the [owner boot guide](../ai-handoffs/ui-live-verification/06_OWNER_BOOT_GUIDE.md#verified-visual-examples) for associated records. Use claim 207 or the recorded panel fallback for the appeal segment. The live version-2 corrected appeal timed out with zero commitments while three workers were online, then settled through the sealed panel. Its Oracle timeout remains unexplained.
 
 **If something stalls.** `ORACLE_FAILED` means the Oracles did not auto-approve. Read the Oracle card, then prepare the panel. A claim stuck in `ORACLE_PENDING` past the DEMO windows usually means a worker or adapter stopped; check `Status`. A refused write is usually a real business rule. Read the message instead of retrying.
 

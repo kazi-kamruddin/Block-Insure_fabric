@@ -101,7 +101,7 @@ export function MedicalIntake({ insurer, customerMatching = false, onAssociation
   const settledCount = episodes.length - pendingCount;
   const queue = episodes.filter(row => showVerified || row.associationStatus !== "VERIFIED");
 
-  return <article className="workCard guidedCard">
+  return <article className="workCard guidedCard medicalIntakeCard">
     <h2>{insurer ? "Episode association queue" : "Your medical episodes"}</h2>
     <div className="medicalButtonGroup">
       <button type="button" className="secondary button" disabled={busy} onClick={() => run(async () => {
@@ -141,7 +141,7 @@ export function MedicalIntake({ insurer, customerMatching = false, onAssociation
           <button type="button" className="secondary button" disabled={busy || (!existing && !policyId) || !episode.serviceDate} onClick={() => run(prepare)}>{correction ? "Review corrected reimbursement" : "Prepare claim and calculate reimbursement"}</button>
         </div>}
       </div>}
-      {draft && <div className="wideField medicalSubpanel">
+      {draft && <div className="wideField medicalSubpanel reimbursementPanel">
         <h3>Insurer reimbursement statement</h3>
         <p>Billed {money(draft.quote.billedMinor)} · Eligible {money(draft.quote.eligibleMinor)} · Deductible {money(draft.quote.deductibleMinor)} · Insurer share {money(draft.quote.insurerShareMinor)} · Remaining cover {money(draft.quote.remainingCoverMinor)}.</p>
         <p><strong>Payable {money(draft.quote.payableMinor)}</strong></p>

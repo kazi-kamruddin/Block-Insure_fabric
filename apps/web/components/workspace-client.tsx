@@ -29,6 +29,8 @@ import { StatusBadge } from "@/components/status-badge";
 import { PremiumCenter } from "@/components/premium-center";
 import { BankDesk } from "@/components/bank-desk";
 import { PremiumOperations } from "@/components/premium-operations";
+import { Button, Field, Input, Select, Textarea } from "./ui/controls";
+import { BentoCard, Callout, EmptyState, KeyValue, KeyValueRow, MonoHash, SectionHeader, Skeleton, TelemetryDot } from "./ui/surfaces";
 import type { WorkflowCommand, WorkflowOperation } from "@/lib/workflows/commands";
 import { bdtToMinor, workflowFormDefinitions } from "@/lib/workflows/forms";
 import { decryptEvidenceBytes, encryptEvidenceBytes, sha256Hex } from "@/lib/evidence/browser-crypto";
@@ -767,7 +769,12 @@ export function WorkspaceClient({
               {group.accountIds.map((accountId) => {
                 const candidate = demoAccounts[accountId];
                 return <button type="button" aria-label={`Sign in as ${candidate.displayName}`} disabled={busy} key={candidate.id} onClick={() => login(candidate.id)}>
-                  <span className="accountCardTop"><em>{roleLabels[candidate.role]}</em><b aria-hidden="true">↗</b></span>
+                  <span className="accountCardTop">
+                    <em>{roleLabels[candidate.role]}</em>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 12 12 4m-6 0h6v6" />
+                    </svg>
+                  </span>
                   <strong>{candidate.displayName}</strong>
                   <span className="accountIdentity">{candidate.organization}{"subjectId" in candidate ? ` · ${candidate.subjectId}` : ""}</span>
                 </button>;
@@ -818,30 +825,30 @@ export function WorkspaceClient({
     </div>
     {dashboardLoading && !dashboard && <div className="metricGrid" aria-hidden="true">
       {[0, 1, 2, 3].map((slot) => <div className="skeletonCard" key={slot}>
-        <div className="skeletonLine" style={{ width: "42%" }} /><div className="skeletonMetric" /><div className="skeletonLine" />
+        <Skeleton className="skeletonLine" style={{ width: "42%" }} /><Skeleton className="skeletonMetric" /><Skeleton className="skeletonLine" />
       </div>)}
     </div>}
-    {!dashboardLoading && !dashboard && <div className="dashboardUnavailable" role="status">
+    {!dashboardLoading && !dashboard && <Callout className="dashboardUnavailable" tone="pending" role="status">
       <div>
         <StatusBadge status="DEGRADED" label="Overview unavailable" tone="pending" />
         <h3>The ledger could not be reached</h3>
         <p>{dashboardError ?? "Live figures could not be loaded. Try again in a moment."}</p>
       </div>
-      <button type="button" className="primary button" onClick={refreshDashboard} disabled={dashboardLoading}>Try again</button>
-    </div>}
+      <Button type="button" tone="primary" onClick={refreshDashboard} disabled={dashboardLoading}>Try again</Button>
+    </Callout>}
     {dashboard && <>
       <div className="metricGrid">
-        {dashboard.metrics.map((metric) => <article className="metricCard" key={metric.label}>
+        {dashboard.metrics.map((metric) => <BentoCard className="metricCard" key={metric.label}>
           <span>{metric.label}</span><strong>{metric.value}</strong><small>{metric.hint}</small>
-        </article>)}
+        </BentoCard>)}
       </div>
       <div className={account.role === "hospitalOfficer" || account.role === "bankOfficer" ? "dashboardGrid dashboardGridSingle" : "dashboardGrid"}>
-        <article className="queuePanel">
+        <BentoCard className="queuePanel">
           <div className="panelHeading">
             <h3>{dashboard.queueTitle}</h3>
             <button type="button" className="textButton" disabled={dashboardLoading} onClick={refreshDashboard}>Refresh</button>
           </div>
-          {dashboard.queue.length === 0 ? <p className="emptyState">Nothing is waiting for you.</p> : <div className="queueList">
+          {dashboard.queue.length === 0 ? <EmptyState className="emptyState">Nothing is waiting for you.</EmptyState> : <div className="queueList">
             {visible("queue", dashboard.queue).map((item) => <div className="queueItem" key={item.id}>
               <div>
                 <div className="queueTitle"><strong>{item.title}</strong><StatusBadge status={item.status} label={item.status.replaceAll("_", " ")} /></div>
@@ -851,10 +858,10 @@ export function WorkspaceClient({
             </div>)}
             {showMore("queue", dashboard.queue.length, "items")}
           </div>}
-        </article>
-        {account.role !== "hospitalOfficer" && account.role !== "bankOfficer" && <article className="recentPanel">
+        </BentoCard>
+        {account.role !== "hospitalOfficer" && account.role !== "bankOfficer" && <BentoCard className="recentPanel">
           <h3>Recently updated claims</h3>
-          {dashboard.recentClaims.length === 0 ? <p className="emptyState">No claims yet.</p> : <div className="recentList">
+          {dashboard.recentClaims.length === 0 ? <EmptyState className="emptyState">No claims yet.</EmptyState> : <div className="recentList">
             {visible("recent", dashboard.recentClaims).map((claim) => <button type="button" key={claim.id} onClick={() => {
               if (isAdmin) { setAssetType("claim"); setAssetId(claim.id); goTo("tools", "ledger-tools"); }
               else goTo("claims");
@@ -864,12 +871,12 @@ export function WorkspaceClient({
             </button>)}
             {showMore("recent", dashboard.recentClaims.length, "claims")}
           </div>}
-        </article>}
+        </BentoCard>}
       </div>
     </>}
   </section>;
 
-  const activityCard = <article className="workCard workCardWide">
+  const activityCard = <BentoCard className="workCard workCardWide">
     <div className="cardHeading">
       <h2>Recent activity</h2>
       <div className="medicalButtonGroup">
@@ -878,18 +885,18 @@ export function WorkspaceClient({
       </div>
     </div>
     <p className="cardNote">{eventCheckpoint === "Not synchronized" ? "Events have not been synchronised yet." : `Synchronised to ${eventCheckpoint.toLowerCase()}.`}</p>
-    {notifications.length === 0 ? <p className="emptyState">No recent activity.</p> : <div className="recentList">{visible("activity", notifications, 8).map((item) => (
+    {notifications.length === 0 ? <EmptyState className="emptyState">No recent activity.</EmptyState> : <div className="recentList">{visible("activity", notifications, 8).map((item) => (
       <div className="queueItem" key={item.id}><div><strong>{item.title}</strong><p>{item.assetId || item.message}</p></div><StatusBadge status="BLOCK" label={`Block ${item.blockNumber}`} tone="neutral" /></div>
     ))}{showMore("activity", notifications.length, "events", 8)}</div>}
-  </article>;
+  </BentoCard>;
 
-  const communicationsCard = <article className="workCard workCardWide">
+  const communicationsCard = <article className="workCard workCardWide communicationsCard">
     <div className="cardHeading">
       <h2>Customer notifications</h2>
       <button type="button" className="textButton" disabled={busy} onClick={refreshBankCommunications}>Refresh</button>
     </div>
     <p className="cardNote">Emails sent to customers for transfers, mandate decisions and payouts.</p>
-    {bankCommunications.length === 0 ? <p className="emptyState">No notifications have been sent yet.</p> : <div className="recentList">{visible("communications", bankCommunications, 8).map((item) => (
+    {bankCommunications.length === 0 ? <EmptyState className="emptyState">No notifications have been sent yet.</EmptyState> : <div className="recentList">{visible("communications", bankCommunications, 8).map((item) => (
       <div className="queueItem" key={item.id}>
         <div><strong>{item.title}</strong><p>{item.assetId} · {money(item.amountMinor, item.currency || "BDT")}</p><small>{item.recipient || "Recipient pending"}{item.error ? ` · ${item.error}` : ""}</small></div>
         <StatusBadge status={item.status} label={item.status} />
@@ -980,16 +987,16 @@ export function WorkspaceClient({
   /> : null;
 
   const paymentReady = Boolean(manualPayment.policyId && manualPayment.sourceAccountId && manualPayment.amountBdt);
-  const manualPremiumCard = <article className="workCard evidenceCard workCardWide" id="manual-premium">
+  const manualPremiumCard = <BentoCard className="workCard evidenceCard workCardWide premiumManualCard" id="manual-premium">
     <h2>Pay with one-time authorization</h2>
     {paymentReady ? <>
       <p className="cardNote">A one-time code is emailed to you for these exact payment details. Changing any detail needs a new code.</p>
-      <dl className="connectionDetails paymentSummary">
-        <dt>Policy</dt><dd>{manualPayment.policyId}</dd>
-        <dt>Pay from</dt><dd>{manualPayment.sourceLabel || manualPayment.sourceAccountId}</dd>
-        <dt>Amount</dt><dd>{Number.isFinite(Number(manualPayment.amountBdt)) ? formatBdt(Math.round(Number(manualPayment.amountBdt) * 100)) : `BDT ${manualPayment.amountBdt}`}</dd>
-        {manualPayment.periodStartDate && <><dt>Period</dt><dd>{manualPayment.periodStartDate} to {manualPayment.periodEndDate}</dd></>}
-      </dl>
+      <KeyValue className="connectionDetails paymentSummary">
+        <KeyValueRow term="Policy"><MonoHash value={manualPayment.policyId} /></KeyValueRow>
+        <KeyValueRow term="Pay from">{manualPayment.sourceLabel || manualPayment.sourceAccountId}</KeyValueRow>
+        <KeyValueRow term="Amount"><strong className="font-technical tabular-nums">{Number.isFinite(Number(manualPayment.amountBdt)) ? formatBdt(Math.round(Number(manualPayment.amountBdt) * 100)) : `BDT ${manualPayment.amountBdt}`}</strong></KeyValueRow>
+        {manualPayment.periodStartDate && <KeyValueRow term="Period">{manualPayment.periodStartDate} to {manualPayment.periodEndDate}</KeyValueRow>}
+      </KeyValue>
     </> : <p className="cardNote">Choose <strong>Pay first premium now</strong> or <strong>Pay next installment by OTP</strong> on a policy above.</p>}
     <details className="paymentDetails">
       <summary>{paymentReady ? "Edit payment details" : "Enter payment details manually"}</summary>
@@ -1017,9 +1024,9 @@ export function WorkspaceClient({
         <button type="button" className="secondary button" disabled={busy} onClick={recoverManualPremium}>Recover saved payment</button>
       </div>
     </div>}
-  </article>;
+  </BentoCard>;
 
-  const statementCard = <article className="workCard workCardWide">
+  const statementCard = <BentoCard className="workCard workCardWide">
     <h2>Export coverage and payment history</h2>
     <p className="cardNote">Premiums, mandates, collections, claims and benefits for one of your policies.</p>
     <div className="auditExport">
@@ -1028,12 +1035,12 @@ export function WorkspaceClient({
         className={`primary button${statementPolicyId.trim() ? "" : " disabledLink"}`} download
         href={statementPolicyId.trim() ? `/api/policies/${encodeURIComponent(statementPolicyId.trim())}/statement` : undefined}>Download statement JSON</a>
     </div>
-  </article>;
+  </BentoCard>;
 
-  const lookupCard = <article className="workCard" id="ledger-tools">
+  const lookupCard = <BentoCard className="workCard" id="ledger-tools">
     <h2>Find ledger asset</h2>
-    <label>Asset type
-      <select value={assetType} onChange={(event) => setAssetType(event.target.value as AssetType)}>
+    <Field label="Asset type">
+      <Select value={assetType} onChange={(event) => setAssetType(event.target.value as AssetType)}>
         {account.role === "hospitalOfficer" ? <>
           <option value="hospital-invoice">Hospital invoice</option>
           <option value="partner-agreement">Insurer agreement</option>
@@ -1061,24 +1068,24 @@ export function WorkspaceClient({
           <option value="benefit-request">Benefit request</option><option value="liability">Liability</option>
           {isAdmin && <option value="access">Evidence access log</option>}
         </>}
-      </select>
-    </label>
-    <label>Asset ID<input spellCheck={false} autoComplete="off" value={assetId} onChange={(event) => setAssetId(event.target.value)} placeholder="claim-1" /></label>
+      </Select>
+    </Field>
+    <Field label="Asset ID"><Input spellCheck={false} autoComplete="off" value={assetId} onChange={(event) => setAssetId(event.target.value)} placeholder="claim-1" /></Field>
     <div className="queryActions">
       <button type="button" className="primary button" disabled={busy || assetType === "access"} onClick={queryAsset}>Find by ID</button>
       <button type="button" className="secondary button" disabled={busy || assetType === "claim-history" || assetType === "oracle-history"} onClick={listAssets}>List all allowed</button>
     </div>
-  </article>;
+  </BentoCard>;
 
-  const connectionCard = <article className="workCard">
+  const connectionCard = <BentoCard className="workCard connectionCard">
     <h2>Connection details</h2>
-    <dl className="connectionDetails">
-      <dt>Organisation</dt><dd>{account.organization}</dd>
-      <dt>Role</dt><dd>{roleLabels[account.role]}</dd>
-      <dt>Channel</dt><dd><code>{deployment.split("/")[0]}</code></dd>
-      <dt>Chaincode</dt><dd><code>{deployment.split("/")[1]}</code></dd>
-    </dl>
-  </article>;
+    <KeyValue className="connectionDetails">
+      <KeyValueRow term="Organisation"><code>{account.organization}</code></KeyValueRow>
+      <KeyValueRow term="Role">{roleLabels[account.role]}</KeyValueRow>
+      <KeyValueRow term="Channel"><MonoHash value={deployment.split("/")[0]} /></KeyValueRow>
+      <KeyValueRow term="Chaincode"><MonoHash value={deployment.split("/")[1]} /></KeyValueRow>
+    </KeyValue>
+  </BentoCard>;
 
   const consoleCard = <article className="workCard workCardWide advancedCard">
     <h2>JSON command console</h2>
@@ -1088,12 +1095,12 @@ export function WorkspaceClient({
       <div className="templateButtons">
         {templates.map(([label, template]) => <button type="button" key={label} onClick={() => setCommand(JSON.stringify(template, null, 2))}>{label}</button>)}
       </div>
-      <textarea aria-label="Command JSON payload" value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Select a command template" spellCheck={false} />
+      <Textarea aria-label="Command JSON payload" value={command} onChange={(event) => setCommand(event.target.value)} placeholder="Select a command template" spellCheck={false} />
       <button type="button" className="primary button" disabled={busy || !command} onClick={submitCommand}>Submit raw command</button>
     </details>
   </article>;
 
-  const uploadCard = <article className="workCard evidenceCard workCardWide">
+  const uploadCard = <BentoCard className="workCard evidenceCard workCardWide evidenceUploadCard">
     <h2>Encrypt, store, and anchor evidence</h2>
     <p className="cardNote">Files are encrypted in your browser before upload. Only the encrypted file is stored, and the ledger records its fingerprint.</p>
     <div className="evidenceFields">
@@ -1115,18 +1122,18 @@ export function WorkspaceClient({
       <button type="button" className="primary button" disabled={busy || encrypting || !ciphertext} onClick={uploadEvidence}>{uploadPending ? "Retry original ciphertext" : "Store ciphertext and record reference"}</button>
       {recoveryDownload && <a className="secondary button" href={recoveryDownload.url} download={recoveryDownload.name}>Download recovery key</a>}
     </div>
-    {uploadPending && uploadNotice && <div className="pendingFreezeBanner" role="status">
+    {uploadPending && uploadNotice && <Callout className="pendingFreezeBanner" tone="pending" role="status">
       <strong>Upload awaiting retry. The claim and evidence fields are locked until it completes.</strong>
       <p>{uploadNotice.message}</p>
-    </div>}
+    </Callout>}
     {!uploadPending && uploadNotice && <p className="evidenceWarning" role="status">{uploadNotice.message}</p>}
     <p className="cardNote" style={{ marginTop: 16 }}>{medicalReview
       ? "For a clarification or appeal, use the document type shown on the case."
       : "An appeal accepts only the APPEAL_DOCUMENT recorded with it."}</p>
     <p className="evidenceWarning">Keep the passphrase, or download the recovery key and remember its backup password. Without either, the file cannot be recovered.</p>
-  </article>;
+  </BentoCard>;
 
-  const retrieveCard = <article className="workCard evidenceCard workCardWide">
+  const retrieveCard = <BentoCard className="workCard evidenceCard workCardWide evidenceRetrieveCard">
     <h2 id="retrieve-evidence">Retrieve and decrypt evidence</h2>
     <p className="cardNote">Access is checked and recorded on the ledger. The file is decrypted only in this browser.</p>
     <div className="evidenceFields">
@@ -1147,7 +1154,7 @@ export function WorkspaceClient({
     {medicalReview && decryptedEvidence && account.role === "auditor" && <ReceiptReview key={decryptedEvidence.accessId}
       file={decryptedEvidence.blob} evidenceId={decryptedEvidence.id}
       facts={receiptEpisode?.id === decryptedEvidence.id ? receiptEpisode.facts : undefined} />}
-  </article>;
+  </BentoCard>;
 
   const dossierCard = <article className="workCard evidenceCard">
     <h2>Export claim dossier</h2>
@@ -1251,31 +1258,43 @@ export function WorkspaceClient({
           <span className="sidebarAvatar" aria-hidden="true">{initials || "BI"}</span>
           <div><strong>{account.displayName}</strong><small>{identityLine}</small></div>
         </div>
-        <nav className="sidebarNav" aria-label="Workspace pages">
-          <ul>
-            {sections.map((item) => <li key={item.id}>
-              <Link href={sectionHref(workspace, item.id)} aria-current={section?.id === item.id ? "page" : undefined} className="sidebarLink">
-                <WorkspaceIconGlyph name={item.icon} />
-                <span>{item.label}</span>
-                {item.id === overviewSection && queueCount > 0 && <span className="sidebarBadge" aria-label={`${queueCount} waiting`}>{queueCount}</span>}
-              </Link>
-            </li>)}
-          </ul>
-        </nav>
+        <div className="sidebarContext">
+          <span><TelemetryDot />{account.organization}</span>
+          <MonoHash value={deployment.split("/")[0]} />
+        </div>
+        <details className="sidebarSections" open>
+          <summary>
+            <span>Workspace pages</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </summary>
+          <nav className="sidebarNav" aria-label="Workspace pages">
+            <ul>
+              {sections.map((item) => <li key={item.id}>
+                <Link href={sectionHref(workspace, item.id)} aria-current={section?.id === item.id ? "page" : undefined} className="sidebarLink">
+                  <WorkspaceIconGlyph name={item.icon} />
+                  <span>{item.label}</span>
+                  {item.id === overviewSection && queueCount > 0 && <span className="sidebarBadge" aria-label={`${queueCount} waiting`}>{queueCount}</span>}
+                </Link>
+              </li>)}
+            </ul>
+          </nav>
+        </details>
         <div className="sidebarFooter">
-          <button type="button" className="secondary button" disabled={busy} onClick={logout}>Sign out</button>
+          <Button type="button" className="secondary button" disabled={busy} onClick={logout}>Sign out</Button>
         </div>
       </aside>
 
       <section className="workspaceContent" aria-labelledby={section ? "workspace-page-title" : undefined}>
         {section ? <>
-          <header className="pageHeader">
+          <SectionHeader className="pageHeader">
             <div>
               <h1 id="workspace-page-title" className="pageTitle">{section.title}</h1>
               <p>{section.description}</p>
             </div>
             {busy && <span className="pageBusy" role="status">Working…</span>}
-          </header>
+          </SectionHeader>
           {(savedAction || savedSnapshot) && <div className="workGrid savedActionRow">{savedActionBlock}</div>}
           {content}
           {output !== readyOutput && <section className="resultPanel" aria-label="Last result">

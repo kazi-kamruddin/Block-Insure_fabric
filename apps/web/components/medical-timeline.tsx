@@ -26,7 +26,7 @@ function Payout({ payout }: { payout: NonNullable<Timeline["payout"]> }) {
 export function MedicalTimeline({ timeline }: { timeline: Timeline }) {
   return <section className="quorumCard medicalTimeline" aria-label="Medical claim timeline">
     <h3>Medical claim timeline</h3>
-    <p><strong>Next action</strong> · {timeline.nextAction}</p>
+    <p className="timelineNextAction"><strong>Next action</strong> · {timeline.nextAction}</p>
     {timeline.referrals.length > 0 && <div>
       <strong>Reasons for panel review</strong>
       <ul>{timeline.referrals.map(reason => <li key={reason}>{reason}</li>)}</ul>
@@ -77,14 +77,14 @@ export function MedicalSettlementTimeline() {
     }
   }
 
-  return <article className="workCard workCardWide" aria-label="Medical settlement timeline">
+  return <article className="workCard workCardWide settlementTimelineCard" aria-label="Medical settlement timeline">
     <h2>Medical settlement timeline</h2>
-    <form className="auditExport" onSubmit={event => { event.preventDefault(); void load(); }}>
+    <form className="auditExport settlementLookup" onSubmit={event => { event.preventDefault(); void load(); }}>
       <label>Medical settlement ID<input value={id} disabled={busy} spellCheck={false} autoComplete="off"
         onChange={event => { setId(event.target.value); setView(undefined); setError(""); }} /></label>
       <button className="primary button" disabled={busy || !id.trim()} aria-busy={busy}>Load medical settlement</button>
     </form>
-    {error && <p role="alert">{error}</p>}
+    {error && <p className="formError" role="alert">{error}</p>}
     {view && <section className="quorumCard medicalTimeline" aria-label="Medical settlement result">
       <p>Claim version {view.claimVersion} · <code className="medicalTimelineId">{view.claimId}</code></p>
       <p><strong>Next action</strong> · {view.payout.status === "CONFIRMED" ? "Payout complete."

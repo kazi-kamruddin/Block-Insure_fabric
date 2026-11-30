@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TelemetryDot } from "./ui/surfaces";
 
 export type ActiveRoute = "/" | "/showcase" | "/workspace" | "/research" | "/not-found";
 
@@ -33,7 +34,7 @@ export function SiteHeader({
   const brandNode = (
     <>
       <span className="brandMark" aria-hidden="true">{brandMark}</span>
-      <span className="brandName">{brandName}</span>
+      <span className="brandName min-w-0 wrap-anywhere">{brandName}</span>
     </>
   );
 
@@ -41,7 +42,7 @@ export function SiteHeader({
     <>
       <a className="skipLink" href="#main-content">Skip to main content</a>
       <header className={`floatingNavWrapper${portalVariant ? ` headerPortal-${portalVariant}` : ""}`}>
-        <nav className="shell nav" aria-label={navLabel}>
+        <nav className={`shell nav${signedIn ? " navWorkspace" : ""}`} aria-label={navLabel}>
           {brandHref.startsWith("#") ? (
             <a className="brand" href={brandHref} aria-label={`${brandName} home`}>
               {brandNode}
@@ -72,12 +73,12 @@ export function SiteHeader({
             {pillText && (
               pillHref ? (
                 <Link className="networkPill" href={pillHref}>
-                  <span className="status-dot-pulse" aria-hidden="true" />
+                  <TelemetryDot pulse />
                   <span>{pillText}</span>
                 </Link>
               ) : (
                 <span className="networkPill">
-                  <span className="status-dot-pulse" aria-hidden="true" />
+                  <TelemetryDot pulse />
                   <span>{pillText}</span>
                 </span>
               )

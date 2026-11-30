@@ -28,7 +28,7 @@ export function OracleExplanation({ requestId }: { requestId: string }) {
     {state !== "idle" && <span role="status">{state === "loading" ? "Loading explanation." : "Explanation unavailable."}</span>}
   </div>;
 
-  if ("protocolVersion" in data) return <div className="medicalSubpanel">
+  if ("protocolVersion" in data) return <div className="medicalSubpanel oracleExplanationPanel">
     <h4>Oracle worker diagnostics</h4>
     <ul>{data.workers.map(worker => <li key={worker.oracleId}>
       {worker.oracleId} · {worker.verified ? "Matches ledger diagnostics hash" : "Receipt unavailable or does not match the ledger"}
@@ -42,7 +42,7 @@ export function OracleExplanation({ requestId }: { requestId: string }) {
     </li>)}</ul>
   </div>;
 
-  return <div className="medicalSubpanel">
+  return <div className="medicalSubpanel oracleExplanationPanel">
     <h4>Oracle explanation</h4>
     <p role="status">{data.verified ? "Verified against ledger" : "Explanation unverified"} · {data.matchingWorkers} matching workers</p>
     <p>Proves which explanation the Oracle quorum agreed on; does not prove the source data was correct.</p>

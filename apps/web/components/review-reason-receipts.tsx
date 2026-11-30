@@ -34,7 +34,7 @@ export function ReviewReasonReceipts({ reviewId }: { reviewId: string }) {
       setLoading(false);
     }
   }
-  return <div className="medicalSubpanel">
+  return <div className="medicalSubpanel reasonReceiptsPanel">
     <button type="button" className="secondary button" disabled={loading} onClick={() => void load()}>Load auditor reasons</button>
     <p className="cardNote">The Gateway operator holds the reason encryption key.</p>
     <p role="status">{message}</p>

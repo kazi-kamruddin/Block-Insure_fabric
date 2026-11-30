@@ -83,6 +83,7 @@ Thumbs.db
 
 # Permanent local-only Ethereum reference implementation
 /reference/
+/defence report/
 
 # ==========================================
 # AI Agent files and local skill packages
@@ -127,3 +128,4 @@ MEMORY.md
 /backups/
 *.backup.tar
 *.backup.tar.gz
+/apps/web/.next-frozen-*/

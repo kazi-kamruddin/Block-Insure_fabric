@@ -7,6 +7,20 @@ registration and business writes, and 900 MB immediately before the
 single-worker Chromium screenshot pass. The defence profile target is
 at least 1,000 MB available after startup and warm-up.
 
+## Sequence-4 startup measurements — 29 November 2026
+
+Aim for at least **2,700 MiB** of available Windows RAM before starting and keep **2 GiB** free on C:. The pre-start RAM value is a planning target. The launcher's `MB` display uses values in MiB from Windows `FreePhysicalMemory / 1024`. Check current readiness again before writes and screenshots.
+
+| Launch | Before start | First health | Warmed |
+| --- | ---: | ---: | ---: |
+| Read-only start with other desktop apps open | 1,929 MiB | 297 MiB | 423–425 MiB |
+| Resumed read-only check with more headroom | 2,822 MiB | — | 1,523 MiB |
+| Plain start for the cold payout | 2,069 MiB | 833 MiB | — |
+
+The low-headroom read-only start reached service health below the write and peer readback floors. Host free memory fell by about 1,500 MiB between the pre-start and warmed readings in that attempt. These are spot readings of host headroom. See the [run log](../../ai-handoffs/ui-live-verification/03_RUN_LOG.md) and [owner boot guide](../../ai-handoffs/ui-live-verification/06_OWNER_BOOT_GUIDE.md).
+
+## Earlier lifecycle measurements
+
 The 25 November sequence-3 install and approvals succeeded with at least
 848 MB at the pre-approval samples. The three-peer majority commit
 attempt measured 648, 369, 463 and 733 MB. The final immediate pre-submit

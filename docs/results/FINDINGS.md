@@ -1,5 +1,17 @@
 # Fabric 1.9.0 findings
 
+## Live UI verification — 29 November 2026 (Asia/Dhaka)
+
+| Finding | Recorded outcome |
+| --- | --- |
+| Corrected appeal Oracle request | Version 2 timed out with zero commitments or reveals while all three workers were online. The cause remains open. The governed sealed panel issued a version-3 approval certificate and the Bank confirmed settlement. |
+| Repeat-visit model referral | The blank-diagnosis fixture reached `AUTO_APPROVE`. A qualifying fixture with matching, populated diagnoses is still needed to verify referral. |
+| Private OCR receipt | Live PDF extraction and confirmation committed. Browser download of the resulting private receipt remains unverified. |
+| Release hold and resume | The drill requires the independent Oracle operator and was not run. E3 remained ACTIVE. |
+| Backup metadata | Seven archive hashes verified. The helper retained a historical sequence-3 label, while the source read from all five peers verified sequence 4 at height 406. |
+
+The live coverage matrix retained 104 memory-blocked rows at the recorded checkpoint. The offline UI review is separate evidence and does not close those live rows. See the [live results](ui-live-verification-2026-11-29.md) and [local follow-up notes](../../ai-handoffs/ui-live-verification/05_T3_PROPOSALS.md).
+
 ## Pre-freeze audit and Session C — 26 November 2026 (Asia/Dhaka)
 
 The pre-freeze audit (Codex, then an independent architect review) checked the whole repository against the live ledger before the thesis freeze. Its findings and their outcomes are listed here. IDs carry a `PF-` prefix so they do not collide with the 20 November IDs further down.

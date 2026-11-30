@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { signedInWorkspaceHref } from "@/lib/auth/workspace-href";
+import { Table } from "@/components/ui/surfaces";
 
 const organizations = [
   ["InsurerMSP", "Coordinates policies, verification, and liabilities", "Cannot edit Hospital records or confirm Bank execution"],
@@ -47,12 +48,12 @@ export default async function ShowcasePage() {
             <p>Each organisation has its own portal, and every change is checked against the identity that organisation issued.</p>
           </div>
           <div className="organizationBoard">
-            {organizations.map(([name, purpose, boundary], index) => (
-              <article key={name}><span>0{index + 1}</span><h3>{name}</h3><p>{purpose}</p><small>{boundary}</small></article>
+            {organizations.map(([name, purpose, boundary]) => (
+              <article key={name}><h3>{name}</h3><p>{purpose}</p><small>{boundary}</small></article>
             ))}
           </div>
           <div className="boundaryTableWrap" role="region" aria-labelledby="boundary-table-caption" tabIndex={0}>
-            <table className="boundaryTable">
+            <Table className="boundaryTable">
               <caption id="boundary-table-caption">Organizational capability, prohibition, and Private Data Collection (PDC) scope</caption>
               <thead>
                 <tr>
@@ -72,7 +73,7 @@ export default async function ShowcasePage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           </div>
         </section>
 

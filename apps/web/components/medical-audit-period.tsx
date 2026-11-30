@@ -66,11 +66,11 @@ export function MedicalAuditPeriod({ organization, canCreate }: { organization: 
       rateBps: Number(data.get("rate")), graceSeconds: Number(data.get("grace")) * 60 }));
   }
   const mine = period?.shares?.find(share => share.msp === organization);
-  return <details className="workCard">
+  return <details className="workCard auditPeriodCard">
     <summary>Medical audit sampling</summary>
     <label>Audit period ID<input value={id} onChange={event => { setId(event.target.value); setPeriod(undefined); }} /></label>
     <button type="button" className="secondary button" disabled={busy || !id.trim()} onClick={() => run(read)}>Read period</button>
-    {canCreate && <form className="medicalSubpanel" onSubmit={create}>
+    {canCreate && <form className="medicalSubpanel workflowForm" onSubmit={create}>
       <label>Start (local time)<input type="datetime-local" name="start" required /></label>
       <label>End (local time)<input type="datetime-local" name="end" required /></label>
       <label>Sample rate in basis points<input type="number" name="rate" min={1} max={10000} required /></label>

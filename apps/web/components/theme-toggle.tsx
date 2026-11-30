@@ -54,7 +54,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className={`themeToggle ${className ?? ""}`.trim()}
+      className={`themeToggle shrink-0 ${className ?? ""}`.trim()}
       onClick={toggleTheme}
       aria-label={
         isDark
