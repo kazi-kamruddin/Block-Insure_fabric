@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Kanit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+
+const kanit = Kanit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-kanit",
+});
 
 export const metadata: Metadata = {
   title: "Block-Insure Fabric",
@@ -12,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className="dark"
+      className={`dark ${kanit.variable}`}
       data-theme="dark"
       style={{ colorScheme: "dark" }}
       suppressHydrationWarning
